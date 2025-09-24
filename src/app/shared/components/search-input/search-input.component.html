@@ -1,12 +1,16 @@
 <div class="search-container">
   <div class="search-input-wrapper">
     <div class="search-icon">
-      <lucide-angular [img]="Search" size="16"></lucide-angular>
+      @defer (on viewport) {
+        <lucide-angular [img]="Search" size="16"></lucide-angular>
+      } @placeholder {
+        <div class="icon-placeholder"></div>
+      }
     </div>
 
     <input
       type="text"
-      [class]="inputClasses"
+      [class]="inputClasses()"
       [placeholder]="placeholder"
       [value]="value"
       [disabled]="disabled"
@@ -14,14 +18,14 @@
       (keydown)="onKeyDown($event)"
     />
 
-    <button
-      *ngIf="showClearButton && hasValue"
-      class="clear-button"
-      (click)="onClear()"
-      title="Limpiar búsqueda"
-      type="button"
-    >
-      <lucide-angular [img]="X" size="14"></lucide-angular>
-    </button>
+    @if (showClearButton && hasValue()) {
+      <button class="clear-button" (click)="onClear()" title="Limpiar búsqueda" type="button">
+        @defer (on interaction) {
+          <lucide-angular [img]="X" size="14"></lucide-angular>
+        } @placeholder {
+          <span>×</span>
+        }
+      </button>
+    }
   </div>
 </div>

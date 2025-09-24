@@ -1,53 +1,60 @@
 <div class="pagination-container">
-  <div *ngIf="config.showPageInfo" class="pagination-info">
-    Mostrando {{ startItem }} - {{ endItem }} de {{ config.totalItems }} resultados
-  </div>
+  @if (config.showPageInfo) {
+    <div class="pagination-info">
+      Mostrando {{ startItem() }} - {{ endItem() }} de {{ config.totalItems }} resultados
+    </div>
+  }
 
   <div class="pagination-controls">
-    <div *ngIf="config.showItemsPerPage" class="items-per-page-control">
-      <label for="itemsPerPage">Elementos por página:</label>
-      <select
-        id="itemsPerPage"
-        [(ngModel)]="config.itemsPerPage"
-        (change)="onItemsPerPageChange()"
-        class="items-per-page-select"
-      >
-        <option *ngFor="let option of config.itemsPerPageOptions" [value]="option">
-          {{ option }}
-        </option>
-      </select>
-    </div>
+    @if (config.showItemsPerPage) {
+      <div class="items-per-page-control">
+        <label for="itemsPerPage">Elementos por página:</label>
+        <select
+          id="itemsPerPage"
+          [(ngModel)]="config.itemsPerPage"
+          (change)="onItemsPerPageChange()"
+          class="items-per-page-select"
+        >
+          @for (option of config.itemsPerPageOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </div>
+    }
 
-    <div *ngIf="hasPages" class="page-navigation">
-      <button
-        class="page-btn page-btn-nav"
-        [disabled]="isPreviousDisabled()"
-        (click)="goToPreviousPage()"
-        title="Página anterior"
-        type="button"
-      >
-        ‹
-      </button>
+    @if (hasPages()) {
+      <div class="page-navigation">
+        <button
+          class="page-btn page-btn-nav"
+          [disabled]="isPreviousDisabled()"
+          (click)="goToPreviousPage()"
+          title="Página anterior"
+          type="button"
+        >
+          ‹
+        </button>
 
-      <button
-        *ngFor="let page of pageNumbers"
-        class="page-btn"
-        [class.page-btn-active]="isPageActive(page)"
-        (click)="goToPage(page)"
-        type="button"
-      >
-        {{ page }}
-      </button>
+        @for (page of pageNumbers(); track page) {
+          <button
+            class="page-btn"
+            [class.page-btn-active]="isPageActive(page)"
+            (click)="goToPage(page)"
+            type="button"
+          >
+            {{ page }}
+          </button>
+        }
 
-      <button
-        class="page-btn page-btn-nav"
-        [disabled]="isNextDisabled()"
-        (click)="goToNextPage()"
-        title="Página siguiente"
-        type="button"
-      >
-        ›
-      </button>
-    </div>
+        <button
+          class="page-btn page-btn-nav"
+          [disabled]="isNextDisabled()"
+          (click)="goToNextPage()"
+          title="Página siguiente"
+          type="button"
+        >
+          ›
+        </button>
+      </div>
+    }
   </div>
 </div>

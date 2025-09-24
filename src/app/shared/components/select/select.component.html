@@ -1,16 +1,17 @@
 <div class="select-container">
-  <!-- Label -->
-  <label *ngIf="label" class="select-label" [for]="label">
-    {{ label }}
-    <span *ngIf="required" class="required-asterisk">*</span>
-  </label>
+  @if (label) {
+    <label class="select-label" [for]="label">
+      {{ label }}
+      @if (required) {
+        <span class="required-asterisk">*</span>
+      }
+    </label>
+  }
 
-  <!-- Select wrapper -->
   <div class="select-wrapper">
-    <!-- Select field -->
     <div
       [id]="label"
-      [class]="selectClasses"
+      [class]="selectClasses()"
       [attr.aria-expanded]="isOpen"
       [attr.aria-disabled]="disabled"
       role="combobox"
@@ -19,81 +20,96 @@
       (focus)="onFocus($event)"
       (blur)="onBlur($event)"
       (keydown.enter)="toggleDropdown()"
-      (keydown.escape)="isOpen = false"
+      (keydown.escape)="toggleDropdown()"
     >
       <div class="select-content">
-        <span class="select-text" [class.placeholder]="!selectedOptions.length">
-          {{ displayText }}
+        <span class="select-text" [class.placeholder]="!selectedOptions().length">
+          {{ displayText() }}
         </span>
 
-        <!-- Botón de limpiar -->
-        <button
-          *ngIf="clearable && selectedOptions.length > 0"
-          type="button"
-          class="select-clear"
-          (click)="clearSelection(); $event.stopPropagation()"
-          [attr.aria-label]="'Limpiar selección'"
-        >
-          <lucide-angular [img]="X" size="14"></lucide-angular>
-        </button>
+        @if (clearable && selectedOptions().length > 0) {
+          <button
+            type="button"
+            class="select-clear"
+            (click)="clearSelection(); $event.stopPropagation()"
+            [attr.aria-label]="'Limpiar selección'"
+          >
+            @defer (on interaction) {
+              <lucide-angular [img]="X" size="14"></lucide-angular>
+            } @placeholder {
+              <span>×</span>
+            }
+          </button>
+        }
 
-        <!-- Icono de dropdown -->
-        <lucide-angular [img]="ChevronDown" size="16" class="select-arrow" [class.rotated]="isOpen">
-        </lucide-angular>
+        @defer (on viewport) {
+          <lucide-angular
+            [img]="ChevronDown"
+            size="16"
+            class="select-arrow"
+            [class.rotated]="isOpen"
+          >
+          </lucide-angular>
+        } @placeholder {
+          <div class="arrow-placeholder">▼</div>
+        }
       </div>
     </div>
 
-    <!-- Dropdown -->
-    <div *ngIf="isOpen" class="select-dropdown">
-      <!-- Campo de búsqueda -->
-      <div *ngIf="searchable" class="select-search">
-        <input
-          type="text"
-          [(ngModel)]="searchTerm"
-          placeholder="Buscar..."
-          class="select-search-input"
-          (click)="$event.stopPropagation()"
-          (keydown.escape)="isOpen = false"
-        />
-      </div>
+    @if (isOpen) {
+      <div class="select-dropdown">
+        @if (searchable) {
+          <div class="select-search">
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              placeholder="Buscar..."
+              class="select-search-input"
+              (click)="$event.stopPropagation()"
+              (keydown.escape)="toggleDropdown()"
+            />
+          </div>
+        }
 
-      <!-- Lista de opciones -->
-      <div class="select-options">
-        <div
-          *ngFor="let option of filteredOptions; trackBy: trackByValue"
-          class="select-option"
-          [class.selected]="isSelected(option)"
-          [class.disabled]="option.disabled"
-          (click)="onSelectionChange(option)"
-        >
-          <!-- Checkbox para múltiple -->
-          <input
-            *ngIf="multiple"
-            type="checkbox"
-            [checked]="isSelected(option)"
-            [disabled]="option.disabled"
-            class="select-checkbox"
-            (click)="$event.stopPropagation()"
-          />
+        <div class="select-options">
+          @for (option of filteredOptions(); track trackByValue($index, option)) {
+            <div
+              class="select-option"
+              [class.selected]="isSelected(option)"
+              [class.disabled]="option.disabled"
+              (click)="onSelectionChange(option)"
+            >
+              @if (multiple) {
+                <input
+                  type="checkbox"
+                  [checked]="isSelected(option)"
+                  [disabled]="option.disabled"
+                  class="select-checkbox"
+                  (click)="$event.stopPropagation()"
+                />
+              }
 
-          <span class="select-option-text">{{ option.label }}</span>
+              <span class="select-option-text">{{ option.label }}</span>
+            </div>
+          }
+
+          @if (filteredOptions().length === 0) {
+            <div class="select-no-options">No se encontraron opciones</div>
+          }
         </div>
-
-        <!-- Mensaje cuando no hay opciones -->
-        <div *ngIf="filteredOptions.length === 0" class="select-no-options">
-          No se encontraron opciones
-        </div>
       </div>
+    }
+  </div>
+
+  @if (helpText && !hasError()) {
+    <div class="select-help">
+      {{ helpText }}
     </div>
-  </div>
+  }
 
-  <!-- Mensaje de ayuda -->
-  <div *ngIf="helpText && !hasError" class="select-help">
-    {{ helpText }}
-  </div>
-
-  <!-- Mensaje de error -->
-  <div *ngIf="hasError" class="select-error-message">
-    {{ errorMessage }}
-  </div>
+  @if (hasError()) {
+    <div class="select-error-message">
+      {{ errorMessage }}
+    </div>
+  }
 </div>

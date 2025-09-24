@@ -1,4 +1,13 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnInit,
+  OnDestroy,
+  computed,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule, CheckCircle, AlertCircle, AlertTriangle, X } from 'lucide-angular';
 
@@ -32,28 +41,79 @@ export class NotificationComponent implements OnInit, OnDestroy {
   readonly AlertTriangle = AlertTriangle;
   readonly X = X;
 
-  @Input() config: NotificationConfig = {
+  private _config = signal<NotificationConfig>({
     type: 'info',
     title: '',
     message: '',
     duration: 5000,
     showCloseButton: true,
     position: 'top-right',
-  };
+  });
+
+  @Input() set config(value: NotificationConfig) {
+    this._config.set(value);
+  }
+  get config(): NotificationConfig {
+    return this._config();
+  }
 
   @Output() closed = new EventEmitter<void>();
   @Output() clicked = new EventEmitter<void>();
 
-  isVisible = false;
+  private _isVisible = signal(false);
   private autoCloseTimer?: number;
 
+  get isVisible(): boolean {
+    return this._isVisible();
+  }
+
+  readonly notificationClasses = computed(() => {
+    const classes = [
+      'notification',
+      `notification-${this.config.type}`,
+      `notification-${this.config.position}`,
+    ];
+
+    if (this._isVisible()) {
+      classes.push('notification-visible');
+    }
+
+    return classes.join(' ');
+  });
+
+  readonly icon = computed(() => {
+    switch (this.config.type) {
+      case 'success':
+        return this.CheckCircle;
+      case 'error':
+        return this.AlertCircle;
+      case 'warning':
+        return this.AlertTriangle;
+      case 'info':
+      default:
+        return this.AlertCircle;
+    }
+  });
+
+  readonly typeLabel = computed(() => {
+    switch (this.config.type) {
+      case 'success':
+        return 'Éxito';
+      case 'error':
+        return 'Error';
+      case 'warning':
+        return 'Advertencia';
+      case 'info':
+      default:
+        return 'Información';
+    }
+  });
+
   ngOnInit(): void {
-    // Mostrar la notificación con una pequeña animación
     setTimeout(() => {
-      this.isVisible = true;
+      this._isVisible.set(true);
     }, 100);
 
-    // Auto-cerrar si tiene duración
     if (this.config.duration && this.config.duration > 0) {
       this.autoCloseTimer = window.setTimeout(() => {
         this.close();
@@ -68,8 +128,7 @@ export class NotificationComponent implements OnInit, OnDestroy {
   }
 
   close(): void {
-    this.isVisible = false;
-    // Esperar a que termine la animación antes de emitir el evento
+    this._isVisible.set(false);
     setTimeout(() => {
       this.closed.emit();
     }, 300);
@@ -77,47 +136,5 @@ export class NotificationComponent implements OnInit, OnDestroy {
 
   onClick(): void {
     this.clicked.emit();
-  }
-
-  get notificationClasses(): string {
-    const classes = [
-      'notification',
-      `notification-${this.config.type}`,
-      `notification-${this.config.position}`,
-    ];
-
-    if (this.isVisible) {
-      classes.push('notification-visible');
-    }
-
-    return classes.join(' ');
-  }
-
-  get icon(): any {
-    switch (this.config.type) {
-      case 'success':
-        return this.CheckCircle;
-      case 'error':
-        return this.AlertCircle;
-      case 'warning':
-        return this.AlertTriangle;
-      case 'info':
-      default:
-        return this.AlertCircle;
-    }
-  }
-
-  get typeLabel(): string {
-    switch (this.config.type) {
-      case 'success':
-        return 'Éxito';
-      case 'error':
-        return 'Error';
-      case 'warning':
-        return 'Advertencia';
-      case 'info':
-      default:
-        return 'Información';
-    }
   }
 }

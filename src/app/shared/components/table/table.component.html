@@ -19,7 +19,7 @@
           </th>
         }
 
-        @if (hasActions) {
+        @if (hasActions()) {
           <th class="table-header-cell table-header-actions">Acciones</th>
         }
       </tr>
@@ -28,12 +28,12 @@
     <tbody>
       <!-- Skeleton diferido -->
       @defer (when config.loading && config.showSkeleton) {
-        @for (_ of skeletonItems; track $index) {
+        @for (_ of skeletonItems(); track $index) {
           <tr class="skeleton-row">
             @for (_ of config.columns; track $index) {
               <td class="table-cell"><div class="skeleton-content"></div></td>
             }
-            @if (hasActions) {
+            @if (hasActions()) {
               <td class="table-cell table-cell-actions">
                 <div class="skeleton-actions"></div>
               </td>
@@ -43,7 +43,7 @@
       }
 
       <!-- Data diferida -->
-      @defer (when !config.loading && hasData) {
+      @defer (when !config.loading && hasData()) {
         @for (item of data; track item.id) {
           <tr class="table-row" (click)="onRowClick(item)">
             @for (column of config.columns; track column.key) {
@@ -61,7 +61,7 @@
               </td>
             }
 
-            @if (hasActions) {
+            @if (hasActions()) {
               <td class="table-cell table-cell-actions">
                 <div class="table-actions">
                   @for (action of config.actions; track action.key ?? action.label) {
@@ -73,7 +73,11 @@
                       type="button"
                     >
                       @if (action.icon) {
-                        <lucide-angular [img]="action.icon" size="16"></lucide-angular>
+                        @defer (on interaction) {
+                          <lucide-angular [img]="action.icon" size="16"></lucide-angular>
+                        } @placeholder {
+                          <span>🔧</span>
+                        }
                       } @else {
                         <span>{{ action.label }}</span>
                       }
@@ -87,9 +91,9 @@
       }
 
       <!-- Empty state diferido -->
-      @defer (when !config.loading && !hasData) {
+      @defer (when !config.loading && !hasData()) {
         <tr class="empty-row">
-          <td [attr.colspan]="config.columns.length + (hasActions ? 1 : 0)" class="empty-cell">
+          <td [attr.colspan]="config.columns.length + (hasActions() ? 1 : 0)" class="empty-cell">
             <div class="empty-message">{{ config.emptyMessage }}</div>
           </td>
         </tr>

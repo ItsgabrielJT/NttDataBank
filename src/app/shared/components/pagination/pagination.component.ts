@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -20,7 +20,7 @@ export interface PaginationConfig {
   styleUrls: ['./pagination.component.scss'],
 })
 export class PaginationComponent {
-  @Input() config: PaginationConfig = {
+  private _config = signal<PaginationConfig>({
     totalItems: 0,
     itemsPerPage: 10,
     currentPage: 1,
@@ -28,28 +28,35 @@ export class PaginationComponent {
     showItemsPerPage: true,
     showPageInfo: true,
     maxVisiblePages: 5,
-  };
+  });
+
+  @Input() set config(value: PaginationConfig) {
+    this._config.set(value);
+  }
+  get config(): PaginationConfig {
+    return this._config();
+  }
 
   @Output() pageChange = new EventEmitter<number>();
   @Output() itemsPerPageChange = new EventEmitter<number>();
 
-  get totalPages(): number {
+  readonly totalPages = computed(() => {
     return Math.ceil(this.config.totalItems / this.config.itemsPerPage);
-  }
+  });
 
-  get startItem(): number {
+  readonly startItem = computed(() => {
     return (this.config.currentPage - 1) * this.config.itemsPerPage + 1;
-  }
+  });
 
-  get endItem(): number {
+  readonly endItem = computed(() => {
     return Math.min(this.config.currentPage * this.config.itemsPerPage, this.config.totalItems);
-  }
+  });
 
-  get pageNumbers(): number[] {
+  readonly pageNumbers = computed(() => {
     const pages: number[] = [];
     const maxVisible = this.config.maxVisiblePages || 5;
     let start = Math.max(1, this.config.currentPage - Math.floor(maxVisible / 2));
-    const end = Math.min(this.totalPages, start + maxVisible - 1);
+    const end = Math.min(this.totalPages(), start + maxVisible - 1);
 
     if (end - start < maxVisible - 1) {
       start = Math.max(1, end - maxVisible + 1);
@@ -60,11 +67,11 @@ export class PaginationComponent {
     }
 
     return pages;
-  }
+  });
 
-  get hasPages(): boolean {
-    return this.totalPages > 1;
-  }
+  readonly hasPages = computed(() => {
+    return this.totalPages() > 1;
+  });
 
   onItemsPerPageChange(): void {
     this.itemsPerPageChange.emit(this.config.itemsPerPage);
@@ -72,7 +79,7 @@ export class PaginationComponent {
   }
 
   goToPage(page: number): void {
-    if (page >= 1 && page <= this.totalPages && page !== this.config.currentPage) {
+    if (page >= 1 && page <= this.totalPages() && page !== this.config.currentPage) {
       this.pageChange.emit(page);
     }
   }
@@ -84,7 +91,7 @@ export class PaginationComponent {
   }
 
   goToNextPage(): void {
-    if (this.config.currentPage < this.totalPages) {
+    if (this.config.currentPage < this.totalPages()) {
       this.goToPage(this.config.currentPage + 1);
     }
   }
@@ -98,6 +105,6 @@ export class PaginationComponent {
   }
 
   isNextDisabled(): boolean {
-    return this.config.currentPage === this.totalPages;
+    return this.config.currentPage === this.totalPages();
   }
 }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule, Search, X } from 'lucide-angular';
@@ -14,9 +14,22 @@ export class SearchInputComponent {
   readonly Search = Search;
   readonly X = X;
 
+  private _value = signal('');
+  private _disabled = signal(false);
+
   @Input() placeholder = 'Buscar...';
-  @Input() value = '';
-  @Input() disabled = false;
+  @Input() set value(val: string) {
+    this._value.set(val);
+  }
+  get value(): string {
+    return this._value();
+  }
+  @Input() set disabled(val: boolean) {
+    this._disabled.set(val);
+  }
+  get disabled(): boolean {
+    return this._disabled();
+  }
   @Input() size: 'sm' | 'md' | 'lg' = 'md';
   @Input() showClearButton = true;
   @Input() debounceTime = 300;
@@ -26,41 +39,40 @@ export class SearchInputComponent {
 
   private debounceTimer: any;
 
+  readonly hasValue = computed(() => {
+    return !!(this._value() && this._value().trim().length > 0);
+  });
+
+  readonly inputClasses = computed(() => {
+    const classes = ['search-input', `search-input-${this.size}`];
+
+    if (this.disabled) classes.push('search-input-disabled');
+    if (this.hasValue()) classes.push('search-input-has-value');
+
+    return classes.join(' ');
+  });
+
   onInput(event: Event): void {
     const target = event.target as HTMLInputElement;
-    this.value = target.value;
+    const newValue = target.value;
+    this._value.set(newValue);
 
-    // Debounce the search
     clearTimeout(this.debounceTimer);
     this.debounceTimer = setTimeout(() => {
-      this.searchChange.emit(this.value);
+      this.searchChange.emit(newValue);
     }, this.debounceTime);
   }
 
   onClear(): void {
-    this.value = '';
+    this._value.set('');
     this.searchChange.emit('');
     this.clear.emit();
   }
 
   onKeyDown(event: KeyboardEvent): void {
     if (event.key === 'Enter') {
-      // Emit immediately on Enter
       clearTimeout(this.debounceTimer);
-      this.searchChange.emit(this.value);
+      this.searchChange.emit(this._value());
     }
-  }
-
-  get hasValue(): boolean {
-    return !!(this.value && this.value.trim().length > 0);
-  }
-
-  get inputClasses(): string {
-    const classes = ['search-input', `search-input-${this.size}`];
-
-    if (this.disabled) classes.push('search-input-disabled');
-    if (this.hasValue) classes.push('search-input-has-value');
-
-    return classes.join(' ');
   }
 }
