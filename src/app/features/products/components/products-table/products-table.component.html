@@ -1,20 +1,18 @@
 <ng-template #logoTemplate let-product>
-  <div
-    *ngIf="product.logo && isValidImageUrl(product.logo); else fallbackLogo"
-    class="product-logo"
-  >
-    <img
-      [src]="product.logo"
-      [alt]="product.name"
-      class="product-logo-image"
-      (error)="onImageError($event)"
-    />
+  <div class="product-logo">
+    @if (isValidImageUrl(product.logo)) {
+      <img
+        [src]="product.logo"
+        [alt]="product.name"
+        class="product-logo-image"
+        (error)="onImageError($event)"
+      />
+    } @else {
+      <div class="fallback-logo">
+        {{ getInitials(product.name) }}
+      </div>
+    }
   </div>
-  <ng-template #fallbackLogo>
-    <div class="product-logo">
-      {{ getInitials(product.name) }}
-    </div>
-  </ng-template>
 </ng-template>
 
 <ng-template #dateTemplate let-product let-column="column">

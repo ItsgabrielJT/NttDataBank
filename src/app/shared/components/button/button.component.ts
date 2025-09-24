@@ -33,6 +33,17 @@ export class ButtonComponent {
 
   @Output() clicked = new EventEmitter<MouseEvent>();
 
+  get iconSize(): number {
+    switch (this.size) {
+      case 'sm':
+        return 14;
+      case 'lg':
+        return 18;
+      default:
+        return 16;
+    }
+  }
+
   onClick(event: MouseEvent): void {
     if (!this.disabled && !this.loading) {
       this.clicked.emit(event);

@@ -1,4 +1,12 @@
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  forwardRef,
+  computed,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { LucideAngularModule, Calendar } from 'lucide-angular';
@@ -20,16 +28,32 @@ import { LucideAngularModule, Calendar } from 'lucide-angular';
 export class DatePickerComponent implements ControlValueAccessor {
   readonly Calendar = Calendar;
 
+  // Signals para mejor rendimiento
+  private _value = signal('');
+  private _isFocused = signal(false);
+  private _errorMessage = signal('');
+  private _disabled = signal(false);
+
   @Input() placeholder = 'Seleccionar fecha';
   @Input() label = '';
   @Input() required = false;
-  @Input() disabled = false;
+  @Input() set disabled(value: boolean) {
+    this._disabled.set(value);
+  }
+  get disabled(): boolean {
+    return this._disabled();
+  }
   @Input() readonly = false;
   @Input() min: string | null = null;
   @Input() max: string | null = null;
   @Input() icon: any = null;
   @Input() size: 'sm' | 'md' | 'lg' = 'md';
-  @Input() errorMessage = '';
+  @Input() set errorMessage(value: string) {
+    this._errorMessage.set(value);
+  }
+  get errorMessage(): string {
+    return this._errorMessage();
+  }
   @Input() helpText = '';
   @Input() format: 'date' | 'datetime-local' = 'date';
   @Input() showIcon = true;
@@ -38,14 +62,33 @@ export class DatePickerComponent implements ControlValueAccessor {
   @Output() focus = new EventEmitter<FocusEvent>();
   @Output() blur = new EventEmitter<FocusEvent>();
 
-  value = '';
-  isFocused = false;
+  // Getters computados para mejor rendimiento
+  get value(): string {
+    return this._value();
+  }
+
+  get isFocused(): boolean {
+    return this._isFocused();
+  }
+
+  // Computed signals para optimización
+  readonly hasError = computed(() => !!this._errorMessage());
+  readonly inputClasses = computed(() => {
+    const classes = ['date-field', `date-${this.size}`];
+
+    if (this.hasError()) classes.push('date-error');
+    if (this.disabled) classes.push('date-disabled');
+    if (this._isFocused()) classes.push('date-focused');
+    if (this.showIcon) classes.push('date-with-icon');
+
+    return classes.join(' ');
+  });
 
   private onChange = (value: string) => {};
   private onTouched = () => {};
 
   writeValue(value: string): void {
-    this.value = value || '';
+    this._value.set(value || '');
   }
 
   registerOnChange(fn: (value: string) => void): void {
@@ -57,42 +100,29 @@ export class DatePickerComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled = isDisabled;
+    this._disabled.set(isDisabled);
   }
 
   onInput(event: Event): void {
     const target = event.target as HTMLInputElement;
-    this.value = target.value;
-    this.onChange(this.value);
-    this.valueChange.emit(this.value);
+    const newValue = target.value;
+    this._value.set(newValue);
+    this.onChange(newValue);
+    this.valueChange.emit(newValue);
   }
 
   onFocus(event: FocusEvent): void {
-    this.isFocused = true;
+    this._isFocused.set(true);
     this.focus.emit(event);
   }
 
   onBlur(event: FocusEvent): void {
-    this.isFocused = false;
+    this._isFocused.set(false);
     this.onTouched();
     this.blur.emit(event);
   }
 
-  get hasError(): boolean {
-    return !!this.errorMessage;
-  }
-
-  get inputClasses(): string {
-    const classes = ['date-field', `date-${this.size}`];
-
-    if (this.hasError) classes.push('date-error');
-    if (this.disabled) classes.push('date-disabled');
-    if (this.isFocused) classes.push('date-focused');
-    if (this.showIcon) classes.push('date-with-icon');
-
-    return classes.join(' ');
-  }
-
+  // Getters optimizados
   get inputType(): string {
     return this.format;
   }

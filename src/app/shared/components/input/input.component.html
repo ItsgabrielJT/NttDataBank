@@ -1,18 +1,24 @@
 <div class="input-container">
-  <!-- Label -->
-  <label *ngIf="label" class="input-label" [for]="label">
-    {{ label }}
-    <span *ngIf="required" class="required-asterisk">*</span>
-  </label>
+  @if (label) {
+    <label class="input-label" [for]="label">
+      {{ label }}
+      @if (required) {
+        <span class="required-asterisk">*</span>
+      }
+    </label>
+  }
 
-  <!-- Input wrapper -->
   <div class="input-wrapper">
-    <!-- Icono izquierdo -->
-    <div *ngIf="icon && iconPosition === 'left'" class="input-icon input-icon-left">
-      <lucide-angular [img]="icon" size="16"></lucide-angular>
-    </div>
+    @if (icon && iconPosition === 'left') {
+      <div class="input-icon input-icon-left">
+        @defer (on viewport) {
+          <lucide-angular [img]="icon" size="16"></lucide-angular>
+        } @placeholder {
+          <div class="icon-placeholder"></div>
+        }
+      </div>
+    }
 
-    <!-- Input field -->
     <input
       [id]="label"
       [type]="inputType"
@@ -28,36 +34,47 @@
       [step]="step"
       [pattern]="pattern"
       [autocomplete]="autocomplete"
-      [class]="inputClasses"
+      [class]="inputClasses()"
       (input)="onInput($event)"
       (focus)="onFocus($event)"
       (blur)="onBlur($event)"
     />
 
-    <!-- Toggle de contraseña -->
-    <button
-      *ngIf="showPasswordToggle && type === 'password'"
-      type="button"
-      class="input-password-toggle"
-      (click)="togglePasswordVisibility()"
-      [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-    >
-      <lucide-angular [img]="showPassword ? EyeOff : Eye" size="16"> </lucide-angular>
-    </button>
+    @if (showPasswordToggle && type === 'password') {
+      <button
+        type="button"
+        class="input-password-toggle"
+        (click)="togglePasswordVisibility()"
+        [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+      >
+        @defer (on interaction) {
+          <lucide-angular [img]="showPassword ? EyeOff : Eye" size="16"></lucide-angular>
+        } @placeholder {
+          <div class="eye-placeholder">👁</div>
+        }
+      </button>
+    }
 
-    <!-- Icono derecho -->
-    <div *ngIf="icon && iconPosition === 'right'" class="input-icon input-icon-right">
-      <lucide-angular [img]="icon" size="16"></lucide-angular>
+    @if (icon && iconPosition === 'right') {
+      <div class="input-icon input-icon-right">
+        @defer (on viewport) {
+          <lucide-angular [img]="icon" size="16"></lucide-angular>
+        } @placeholder {
+          <div class="icon-placeholder"></div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (helpText && !hasError()) {
+    <div class="input-help">
+      {{ helpText }}
     </div>
-  </div>
+  }
 
-  <!-- Mensaje de ayuda -->
-  <div *ngIf="helpText && !hasError" class="input-help">
-    {{ helpText }}
-  </div>
-
-  <!-- Mensaje de error -->
-  <div *ngIf="hasError" class="input-error-message">
-    {{ errorMessage }}
-  </div>
+  @if (hasError()) {
+    <div class="input-error-message">
+      {{ errorMessage }}
+    </div>
+  }
 </div>
