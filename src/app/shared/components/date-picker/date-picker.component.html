@@ -1,0 +1,42 @@
+<div class="date-container">
+  <!-- Label -->
+  <label *ngIf="label" class="date-label" [for]="label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Date picker wrapper -->
+  <div class="date-wrapper">
+    <!-- Icono -->
+    <div *ngIf="showIcon" class="date-icon">
+      <lucide-angular [img]="icon" size="16"></lucide-angular>
+    </div>
+
+    <!-- Input field -->
+    <input
+      [id]="label"
+      [type]="inputType"
+      [value]="value"
+      [placeholder]="placeholder"
+      [required]="required"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [min]="minDate"
+      [max]="maxDate"
+      [class]="inputClasses"
+      (input)="onInput($event)"
+      (focus)="onFocus($event)"
+      (blur)="onBlur($event)"
+    />
+  </div>
+
+  <!-- Mensaje de ayuda -->
+  <div *ngIf="helpText && !hasError" class="date-help">
+    {{ helpText }}
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="hasError" class="date-error-message">
+    {{ errorMessage }}
+  </div>
+</div>

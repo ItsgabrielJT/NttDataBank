@@ -1,0 +1,63 @@
+<div class="input-container">
+  <!-- Label -->
+  <label *ngIf="label" class="input-label" [for]="label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Input wrapper -->
+  <div class="input-wrapper">
+    <!-- Icono izquierdo -->
+    <div *ngIf="icon && iconPosition === 'left'" class="input-icon input-icon-left">
+      <lucide-angular [img]="icon" size="16"></lucide-angular>
+    </div>
+
+    <!-- Input field -->
+    <input
+      [id]="label"
+      [type]="inputType"
+      [value]="value"
+      [placeholder]="placeholder"
+      [required]="required"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [attr.maxlength]="maxlength"
+      [attr.minlength]="minlength"
+      [min]="min"
+      [max]="max"
+      [step]="step"
+      [pattern]="pattern"
+      [autocomplete]="autocomplete"
+      [class]="inputClasses"
+      (input)="onInput($event)"
+      (focus)="onFocus($event)"
+      (blur)="onBlur($event)"
+    />
+
+    <!-- Toggle de contraseña -->
+    <button
+      *ngIf="showPasswordToggle && type === 'password'"
+      type="button"
+      class="input-password-toggle"
+      (click)="togglePasswordVisibility()"
+      [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+    >
+      <lucide-angular [img]="showPassword ? EyeOff : Eye" size="16"> </lucide-angular>
+    </button>
+
+    <!-- Icono derecho -->
+    <div *ngIf="icon && iconPosition === 'right'" class="input-icon input-icon-right">
+      <lucide-angular [img]="icon" size="16"></lucide-angular>
+    </div>
+  </div>
+
+  <!-- Mensaje de ayuda -->
+  <div *ngIf="helpText && !hasError" class="input-help">
+    {{ helpText }}
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="hasError" class="input-error-message">
+    {{ errorMessage }}
+  </div>
+</div>

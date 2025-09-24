@@ -1,0 +1,30 @@
+<div class="textarea-container">
+  <label *ngIf="label" class="textarea-label">
+    {{ label }}
+    <span *ngIf="required" class="required">*</span>
+  </label>
+
+  <textarea
+    [class]="textareaClasses"
+    [style]="textareaStyles"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [readonly]="readonly"
+    [attr.maxlength]="maxlength"
+    [attr.minlength]="minlength"
+    [rows]="rows"
+    [cols]="cols"
+    [value]="value"
+    (input)="onInput($event)"
+    (focus)="onFocus($event)"
+    (blur)="onBlur($event)"
+  ></textarea>
+
+  <div *ngIf="helpText" class="textarea-help">
+    {{ helpText }}
+  </div>
+
+  <div *ngIf="hasError" class="textarea-error-message">
+    {{ errorMessage }}
+  </div>
+</div>

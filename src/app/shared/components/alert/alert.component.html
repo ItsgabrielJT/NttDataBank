@@ -1,0 +1,37 @@
+<div *ngIf="isVisible" [class]="alertClasses" role="alert">
+  <div class="alert-content">
+    <!-- Icono -->
+    <div *ngIf="showIcon" class="alert-icon">
+      <lucide-angular [img]="icon" size="20"></lucide-angular>
+    </div>
+
+    <!-- Contenido -->
+    <div class="alert-body">
+      <!-- Título -->
+      <h4 *ngIf="title" class="alert-title">
+        {{ title }}
+      </h4>
+
+      <!-- Mensaje -->
+      <p *ngIf="message" class="alert-message">
+        {{ message }}
+      </p>
+
+      <!-- Contenido proyectado -->
+      <div class="alert-content-projected">
+        <ng-content></ng-content>
+      </div>
+    </div>
+
+    <!-- Botón de cerrar -->
+    <button
+      *ngIf="dismissible"
+      type="button"
+      class="alert-close"
+      (click)="dismiss()"
+      [attr.aria-label]="'Cerrar alerta'"
+    >
+      <lucide-angular [img]="X" size="16"></lucide-angular>
+    </button>
+  </div>
+</div>

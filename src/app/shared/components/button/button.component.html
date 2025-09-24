@@ -1,0 +1,36 @@
+<button
+  [type]="buttonType"
+  [class]="buttonClasses"
+  [disabled]="disabled || loading"
+  (click)="onClick($event)"
+>
+  <div class="btn-content">
+    <!-- Icono izquierdo -->
+    <lucide-angular
+      *ngIf="icon && iconPosition === 'left' && !loading"
+      [img]="icon"
+      [size]="size === 'sm' ? 14 : size === 'lg' ? 18 : 16"
+      class="btn-icon btn-icon-left"
+    >
+    </lucide-angular>
+
+    <!-- Spinner de carga -->
+    <div *ngIf="loading" class="btn-spinner">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Contenido del botón -->
+    <span class="btn-text" *ngIf="!loading">
+      <ng-content></ng-content>
+    </span>
+
+    <!-- Icono derecho -->
+    <lucide-angular
+      *ngIf="icon && iconPosition === 'right' && !loading"
+      [img]="icon"
+      [size]="size === 'sm' ? 14 : size === 'lg' ? 18 : 16"
+      class="btn-icon btn-icon-right"
+    >
+    </lucide-angular>
+  </div>
+</button>

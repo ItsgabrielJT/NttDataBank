@@ -1,0 +1,27 @@
+<div class="search-container">
+  <div class="search-input-wrapper">
+    <div class="search-icon">
+      <lucide-angular [img]="Search" size="16"></lucide-angular>
+    </div>
+
+    <input
+      type="text"
+      [class]="inputClasses"
+      [placeholder]="placeholder"
+      [value]="value"
+      [disabled]="disabled"
+      (input)="onInput($event)"
+      (keydown)="onKeyDown($event)"
+    />
+
+    <button
+      *ngIf="showClearButton && hasValue"
+      class="clear-button"
+      (click)="onClear()"
+      title="Limpiar búsqueda"
+      type="button"
+    >
+      <lucide-angular [img]="X" size="14"></lucide-angular>
+    </button>
+  </div>
+</div>
