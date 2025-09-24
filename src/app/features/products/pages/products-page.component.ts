@@ -4,8 +4,10 @@ import { RouterModule } from '@angular/router';
 import { ProductsTableComponent } from '../components/products-table/products-table.component';
 import { ProductsSearchComponent } from '../components/products-search/products-search.component';
 import { ProductsPaginationComponent } from '../components/products-pagination/products-pagination.component';
+import { EditProductModalComponent } from '../components/edit-product-modal/edit-product-modal.component';
 import { ProductsStateService } from '../services/products-state.service';
-import { Product } from '@shared/models/product.model';
+import { ProductService } from '../services/product.service';
+import { Product, ProductUpdateRequest } from '@shared/models/product.model';
 import { ConfirmationModalComponent, ButtonComponent } from '@shared/components';
 import { NotificationService } from '@shared/services';
 import { Plus } from 'lucide-angular';
@@ -19,6 +21,7 @@ import { Plus } from 'lucide-angular';
     ProductsTableComponent,
     ProductsSearchComponent,
     ProductsPaginationComponent,
+    EditProductModalComponent,
     ConfirmationModalComponent,
     ButtonComponent,
   ],
@@ -28,6 +31,7 @@ import { Plus } from 'lucide-angular';
 export class ProductsPageComponent implements OnInit {
   readonly Plus = Plus;
   private productsState = inject(ProductsStateService);
+  private productService = inject(ProductService);
   private notificationService = inject(NotificationService);
 
   paginatedProducts$ = this.productsState.paginatedProducts$;
@@ -37,6 +41,10 @@ export class ProductsPageComponent implements OnInit {
   // Modal de confirmación
   showDeleteModal = false;
   productToDelete: Product | null = null;
+
+  // Modal de edición
+  showEditModal = false;
+  productToEdit: Product | null = null;
 
   ngOnInit(): void {
     this.productsState.loadProducts();
@@ -55,7 +63,8 @@ export class ProductsPageComponent implements OnInit {
   }
 
   onProductEdit(product: Product): void {
-    void product;
+    this.productToEdit = product;
+    this.showEditModal = true;
   }
 
   onProductDelete(product: Product): void {
@@ -87,5 +96,27 @@ export class ProductsPageComponent implements OnInit {
 
   onProductSelected(product: Product): void {
     void product;
+  }
+
+  // Métodos para el modal de edición
+  onProductUpdate(productUpdate: ProductUpdateRequest): void {
+    if (this.productToEdit) {
+      this.productsState.updateProduct(this.productToEdit.id, productUpdate);
+      this.closeEditModal();
+
+      this.notificationService.success(
+        'Producto actualizado',
+        `El producto "${this.productToEdit.name}" ha sido actualizado exitosamente.`
+      );
+    }
+  }
+
+  onEditCancel(): void {
+    this.closeEditModal();
+  }
+
+  private closeEditModal(): void {
+    this.showEditModal = false;
+    this.productToEdit = null;
   }
 }

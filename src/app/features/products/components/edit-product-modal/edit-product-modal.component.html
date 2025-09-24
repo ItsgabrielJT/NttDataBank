@@ -1,0 +1,18 @@
+<!-- Modal de edición de producto -->
+<div *ngIf="isOpen" class="modal-overlay" (click)="onOverlayClick()">
+  <div class="modal-container" (click)="onModalClick($event)">
+    <div class="modal-header">
+      <h2>Editar Producto: {{ product?.name }}</h2>
+      <button type="button" class="close-button" (click)="onCancel()">✕</button>
+    </div>
+    <div class="modal-body">
+      <app-product-form
+        [product]="product"
+        [isEditMode]="true"
+        (productSubmit)="onProductUpdate($event)"
+        (cancel)="onCancel()"
+      >
+      </app-product-form>
+    </div>
+  </div>
+</div>

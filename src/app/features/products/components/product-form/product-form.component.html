@@ -10,9 +10,14 @@
         placeholder="Ej: trj-crd, cta-aho, inv-fnd"
         [maxlength]="10"
         [errorMessage]="isFieldInvalid('id') ? getFieldError('id') : ''"
-        helpText="Identificador único del producto (3-10 caracteres, debe ser único)"
+        [helpText]="
+          isEditMode
+            ? 'El ID no se puede modificar en modo edición'
+            : 'Identificador único del producto (3-10 caracteres, debe ser único)'
+        "
         [icon]="Info"
         iconPosition="left"
+        [disabled]="isEditMode"
       ></app-input>
     </div>
 

@@ -73,3 +73,12 @@
   >
   </app-confirmation-modal>
 </div>
+
+<!-- Modal de edición de producto -->
+<app-edit-product-modal
+  [isOpen]="showEditModal"
+  [product]="productToEdit"
+  (productUpdate)="onProductUpdate($event)"
+  (cancel)="onEditCancel()"
+>
+</app-edit-product-modal>

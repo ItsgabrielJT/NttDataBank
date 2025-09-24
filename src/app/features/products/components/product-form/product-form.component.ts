@@ -38,7 +38,9 @@ export class ProductFormComponent implements OnChanges {
   readonly Save = Save;
 
   @Input() product: Product | null = null;
+  @Input() isEditMode = false;
   @Output() productSubmit = new EventEmitter<ProductCreateRequest | ProductUpdateRequest>();
+  @Output() cancel = new EventEmitter<void>();
 
   productForm: FormGroup;
   isSubmitting = false;
@@ -80,6 +82,13 @@ export class ProductFormComponent implements OnChanges {
     if (this.product) {
       this.productForm.patchValue(this.product);
       this.productForm.get('id')?.clearAsyncValidators();
+
+      // En modo edición, deshabilitar el campo ID
+      if (this.isEditMode) {
+        this.productForm.get('id')?.disable();
+      } else {
+        this.productForm.get('id')?.enable();
+      }
     } else {
       this.productForm.reset();
       const today = new Date().toISOString().split('T')[0];
@@ -87,6 +96,7 @@ export class ProductFormComponent implements OnChanges {
         date_release: today,
       });
       // No agregar validación asíncrona aquí
+      this.productForm.get('id')?.enable();
     }
   }
 
@@ -116,7 +126,11 @@ export class ProductFormComponent implements OnChanges {
   }
 
   onCancel(): void {
-    this.router.navigate(['/products']);
+    if (this.isEditMode) {
+      this.cancel.emit();
+    } else {
+      this.router.navigate(['/products']);
+    }
   }
 
   getFieldError(fieldName: string): string {
