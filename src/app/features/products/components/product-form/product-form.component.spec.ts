@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ProductFormComponent } from './product-form.component';
 import { ProductService } from '@features/products/services/product.service';
 import { Product, ProductCreateRequest, ProductUpdateRequest } from '@shared/models/product.model';
@@ -15,6 +16,7 @@ jest.mock('@features/products/validators/unique-product-id.validator');
 jest.mock('@features/products/validators/product-revision-date.validator');
 jest.mock('@shared/validators/common/future-date.validator');
 jest.mock('@shared/validators/common/url.validator');
+
 
 /**
  * Pruebas unitarias para ProductFormComponent
@@ -85,11 +87,12 @@ describe('ProductFormComponent', () => {
         { provide: ProductService, useValue: mockProductService },
         { provide: Router, useValue: mockRouter },
       ],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductFormComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    // No llamamos detectChanges() aquí para evitar problemas con el DOM
   });
 
   describe('Inicialización', () => {

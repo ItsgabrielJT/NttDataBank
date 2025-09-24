@@ -104,8 +104,11 @@ export class DatePickerComponent implements ControlValueAccessor {
   }
 
   onInput(event: Event): void {
+    if (!event || !event.target) {
+      return;
+    }
     const target = event.target as HTMLInputElement;
-    const newValue = target.value;
+    const newValue = target.value || '';
     this._value.set(newValue);
     this.onChange(newValue);
     this.valueChange.emit(newValue);
@@ -113,13 +116,17 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   onFocus(event: FocusEvent): void {
     this._isFocused.set(true);
-    this.focus.emit(event);
+    if (event) {
+      this.focus.emit(event);
+    }
   }
 
   onBlur(event: FocusEvent): void {
     this._isFocused.set(false);
     this.onTouched();
-    this.blur.emit(event);
+    if (event) {
+      this.blur.emit(event);
+    }
   }
 
   // Getters optimizados
