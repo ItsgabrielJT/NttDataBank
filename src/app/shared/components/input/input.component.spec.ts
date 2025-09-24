@@ -513,12 +513,7 @@ describe('InputComponent', () => {
   describe('Performance y Optimización', () => {
     it('debería actualizar computed values eficientemente', () => {
       // Arrange
-      let classesCallCount = 0;
-      const originalInputClasses = component.inputClasses;
-      component.inputClasses = jest.fn(() => {
-        classesCallCount++;
-        return originalInputClasses();
-      });
+      const initialClasses = component.inputClasses();
 
       // Act
       component.errorMessage = 'Error';
@@ -526,7 +521,11 @@ describe('InputComponent', () => {
       component.size = 'lg';
 
       // Assert
-      expect(classesCallCount).toBeGreaterThan(0);
+      const updatedClasses = component.inputClasses();
+      expect(updatedClasses).not.toBe(initialClasses);
+      expect(updatedClasses).toContain('input-error');
+      expect(updatedClasses).toContain('input-disabled');
+      expect(updatedClasses).toContain('input-lg');
     });
 
     it('debería manejar múltiples cambios de estado sin problemas', () => {

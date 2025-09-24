@@ -41,6 +41,10 @@ export class InputComponent implements ControlValueAccessor {
   private _disabled = signal(false);
   private _errorMessage = signal('');
   private _type = signal<'text' | 'email' | 'password' | 'number' | 'tel' | 'url'>('text');
+  private _icon = signal<any>(null);
+  private _iconPosition = signal<'left' | 'right'>('left');
+  private _showPasswordToggle = signal(false);
+  private _size = signal<'sm' | 'md' | 'lg'>('md');
 
   @Input() set type(value: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url') {
     this._type.set(value);
@@ -66,9 +70,26 @@ export class InputComponent implements ControlValueAccessor {
   @Input() step: number | null = null;
   @Input() pattern: string | null = null;
   @Input() autocomplete: string | null = null;
-  @Input() size: 'sm' | 'md' | 'lg' = 'md';
-  @Input() icon: any = null;
-  @Input() iconPosition: 'left' | 'right' = 'left';
+  @Input() set size(value: 'sm' | 'md' | 'lg') {
+    this._size.set(value);
+  }
+  get size() {
+    return this._size();
+  }
+  
+  @Input() set icon(value: any) {
+    this._icon.set(value);
+  }
+  get icon() {
+    return this._icon();
+  }
+  
+  @Input() set iconPosition(value: 'left' | 'right') {
+    this._iconPosition.set(value);
+  }
+  get iconPosition() {
+    return this._iconPosition();
+  }
   @Input() set errorMessage(value: string) {
     this._errorMessage.set(value);
   }
@@ -76,7 +97,12 @@ export class InputComponent implements ControlValueAccessor {
     return this._errorMessage();
   }
   @Input() helpText = '';
-  @Input() showPasswordToggle = false;
+  @Input() set showPasswordToggle(value: boolean) {
+    this._showPasswordToggle.set(value);
+  }
+  get showPasswordToggle() {
+    return this._showPasswordToggle();
+  }
 
   @Output() valueChange = new EventEmitter<string>();
   @Output() focus = new EventEmitter<FocusEvent>();
@@ -98,14 +124,14 @@ export class InputComponent implements ControlValueAccessor {
   // Computed signals para optimización
   readonly hasError = computed(() => !!this._errorMessage());
   readonly inputClasses = computed(() => {
-    const classes = ['input-field', `input-${this.size}`];
+    const classes = ['input-field', `input-${this._size()}`];
 
     if (this.hasError()) classes.push('input-error');
-    if (this.disabled) classes.push('input-disabled');
+    if (this._disabled()) classes.push('input-disabled');
     if (this._isFocused()) classes.push('input-focused');
-    if (this.icon && this.iconPosition === 'left') classes.push('input-with-left-icon');
-    if (this.icon && this.iconPosition === 'right') classes.push('input-with-right-icon');
-    if (this.showPasswordToggle && this.type === 'password') {
+    if (this._icon() && this._iconPosition() === 'left') classes.push('input-with-left-icon');
+    if (this._icon() && this._iconPosition() === 'right') classes.push('input-with-right-icon');
+    if (this._showPasswordToggle() && this._type() === 'password') {
       classes.push('input-with-password-toggle');
     }
 
@@ -132,8 +158,11 @@ export class InputComponent implements ControlValueAccessor {
   }
 
   onInput(event: Event): void {
+    if (!event || !event.target) {
+      return;
+    }
     const target = event.target as HTMLInputElement;
-    const newValue = target.value;
+    const newValue = target.value || '';
     this._value.set(newValue);
     this.onChange(newValue);
     this.valueChange.emit(newValue);
@@ -141,13 +170,17 @@ export class InputComponent implements ControlValueAccessor {
 
   onFocus(event: FocusEvent): void {
     this._isFocused.set(true);
-    this.focus.emit(event);
+    if (event) {
+      this.focus.emit(event);
+    }
   }
 
   onBlur(event: FocusEvent): void {
     this._isFocused.set(false);
     this.onTouched();
-    this.blur.emit(event);
+    if (event) {
+      this.blur.emit(event);
+    }
   }
 
   togglePasswordVisibility(): void {
