@@ -76,14 +76,14 @@ export class InputComponent implements ControlValueAccessor {
   get size() {
     return this._size();
   }
-  
+
   @Input() set icon(value: any) {
     this._icon.set(value);
   }
   get icon() {
     return this._icon();
   }
-  
+
   @Input() set iconPosition(value: 'left' | 'right') {
     this._iconPosition.set(value);
   }

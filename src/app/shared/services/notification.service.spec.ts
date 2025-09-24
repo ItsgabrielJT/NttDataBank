@@ -343,13 +343,13 @@ describe('NotificationService', () => {
 
     it('debería limpiar todas las notificaciones', () => {
       // Arrange
-      const mockComponentRef1 = { 
+      const mockComponentRef1 = {
         destroy: jest.fn(),
-        instance: { config: null, closed: { subscribe: jest.fn() } }
+        instance: { config: null, closed: { subscribe: jest.fn() } },
       } as any;
-      const mockComponentRef2 = { 
+      const mockComponentRef2 = {
         destroy: jest.fn(),
-        instance: { config: null, closed: { subscribe: jest.fn() } }
+        instance: { config: null, closed: { subscribe: jest.fn() } },
       } as any;
 
       mockViewContainerRef.createComponent
@@ -396,13 +396,13 @@ describe('NotificationService', () => {
 
     it('debería remover una notificación específica del array', () => {
       // Arrange
-      const mockComponentRef1 = { 
+      const mockComponentRef1 = {
         destroy: jest.fn(),
-        instance: { config: null, closed: { subscribe: jest.fn() } }
+        instance: { config: null, closed: { subscribe: jest.fn() } },
       } as any;
-      const mockComponentRef2 = { 
+      const mockComponentRef2 = {
         destroy: jest.fn(),
-        instance: { config: null, closed: { subscribe: jest.fn() } }
+        instance: { config: null, closed: { subscribe: jest.fn() } },
       } as any;
 
       mockViewContainerRef.createComponent
