@@ -122,7 +122,6 @@ export class ProductsPageComponent implements OnInit {
     void product;
   }
 
-  // Métodos para el modal de edición
   onProductUpdate(productUpdate: ProductUpdateRequest): void {
     if (this.productToEdit) {
       const productName = this.productToEdit.name;

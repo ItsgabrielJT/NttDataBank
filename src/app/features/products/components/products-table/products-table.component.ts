@@ -110,10 +110,8 @@ export class ProductsTableComponent {
       return false;
     }
 
-    // Verificar si es una URL válida
     try {
       new URL(url);
-      // Verificar si es una imagen por la extensión
       const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg'];
       const lowerUrl = url.toLowerCase();
       return imageExtensions.some(ext => lowerUrl.includes(ext)) || lowerUrl.includes('data:image');
@@ -138,6 +136,5 @@ export class ProductsTableComponent {
   onImageError(event: Event): void {
     const img = event.target as HTMLImageElement;
     img.style.display = 'none';
-    // El fallback se mostrará automáticamente por el *ngIf
   }
 }

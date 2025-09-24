@@ -158,7 +158,6 @@ export class ProductsStateService {
       this.productService.updateProduct(id, product).subscribe({
         next: updatedProduct => {
           const currentState = this.stateSubject.value;
-          // Asegurar que el producto actualizado mantenga el ID original
           const productWithId = { ...updatedProduct, id };
           const updatedProducts = currentState.products.map(p => (p.id === id ? productWithId : p));
           const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);

@@ -83,7 +83,6 @@ export class ProductFormComponent implements OnChanges {
       this.productForm.patchValue(this.product);
       this.productForm.get('id')?.clearAsyncValidators();
 
-      // En modo edición, deshabilitar el campo ID
       if (this.isEditMode) {
         this.productForm.get('id')?.disable();
       } else {
@@ -95,7 +94,6 @@ export class ProductFormComponent implements OnChanges {
       this.productForm.patchValue({
         date_release: today,
       });
-      // No agregar validación asíncrona aquí
       this.productForm.get('id')?.enable();
     }
   }
@@ -104,7 +102,6 @@ export class ProductFormComponent implements OnChanges {
     if (this.productForm.valid && !this.isSubmitting) {
       this.isSubmitting = true;
 
-      // Enviar directamente - el servidor manejará la validación de ID duplicado
       this.submitForm();
     }
   }
@@ -120,7 +117,6 @@ export class ProductFormComponent implements OnChanges {
     }
   }
 
-  // Método público para resetear el estado de envío (llamado desde el componente padre)
   resetSubmittingState(): void {
     this.isSubmitting = false;
   }
