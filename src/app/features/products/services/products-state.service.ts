@@ -183,22 +183,32 @@ export class ProductsStateService {
     });
   }
 
-  deleteProduct(id: string): void {
-    this.productService.deleteProduct(id).subscribe({
-      next: () => {
-        const currentState = this.stateSubject.value;
-        const updatedProducts = currentState.products.filter(p => p.id !== id);
-        const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);
+  deleteProduct(id: string): Observable<{ success: boolean; productId?: string; error?: string }> {
+    return new Observable(observer => {
+      this.productService.deleteProduct(id).subscribe({
+        next: () => {
+          const currentState = this.stateSubject.value;
+          const updatedProducts = currentState.products.filter(p => p.id !== id);
+          const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);
 
-        this.updateState({
-          products: updatedProducts,
-          filteredProducts,
-          currentPage: 1,
-        });
-      },
-      error: () => {
-        this.updateState({ error: 'Error al eliminar el producto' });
-      },
+          this.updateState({
+            products: updatedProducts,
+            filteredProducts,
+            currentPage: 1,
+            error: null,
+          });
+
+          observer.next({ success: true, productId: id });
+          observer.complete();
+        },
+        error: error => {
+          const errorMessage =
+            error?.error?.message || error?.message || 'Error al eliminar el producto';
+          this.updateState({ error: errorMessage });
+          observer.next({ success: false, error: errorMessage });
+          observer.complete();
+        },
+      });
     });
   }
 

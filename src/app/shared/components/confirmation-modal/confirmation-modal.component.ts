@@ -18,16 +18,21 @@ export class ConfirmationModalComponent {
   @Input() confirmText = 'Eliminar';
   @Input() cancelText = 'Cancelar';
   @Input() type: 'danger' | 'warning' | 'info' = 'danger';
+  @Input() isLoading = false;
 
   @Output() confirmed = new EventEmitter<void>();
   @Output() cancelled = new EventEmitter<void>();
 
   onConfirm(): void {
-    this.confirmed.emit();
+    if (!this.isLoading) {
+      this.confirmed.emit();
+    }
   }
 
   onCancel(): void {
-    this.cancelled.emit();
+    if (!this.isLoading) {
+      this.cancelled.emit();
+    }
   }
 
   onBackdropClick(event: Event): void {

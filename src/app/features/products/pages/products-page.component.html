@@ -68,6 +68,7 @@
     confirmText="Eliminar"
     cancelText="Cancelar"
     type="danger"
+    [isLoading]="isDeletingProduct"
     (confirmed)="onDeleteConfirmed()"
     (cancelled)="onDeleteCancelled()"
   >

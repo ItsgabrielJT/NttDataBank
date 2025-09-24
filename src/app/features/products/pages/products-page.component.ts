@@ -41,6 +41,7 @@ export class ProductsPageComponent implements OnInit {
   // Modal de confirmación
   showDeleteModal = false;
   productToDelete: Product | null = null;
+  isDeletingProduct = false;
 
   // Modal de edición
   showEditModal = false;
@@ -76,13 +77,34 @@ export class ProductsPageComponent implements OnInit {
   onDeleteConfirmed(): void {
     if (this.productToDelete) {
       const productName = this.productToDelete.name;
-      this.productsState.deleteProduct(this.productToDelete.id);
-      this.closeDeleteModal();
+      const productId = this.productToDelete.id;
+      this.isDeletingProduct = true;
 
-      this.notificationService.success(
-        'Producto eliminado',
-        `El producto "${productName}" ha sido eliminado exitosamente.`
-      );
+      this.productsState.deleteProduct(productId).subscribe({
+        next: result => {
+          this.isDeletingProduct = false;
+
+          if (result.success) {
+            this.notificationService.success(
+              'Producto eliminado',
+              `El producto "${productName}" ha sido eliminado exitosamente.`
+            );
+            this.closeDeleteModal();
+          } else {
+            this.notificationService.error(
+              'Error al eliminar',
+              result.error || 'No se pudo eliminar el producto. Inténtalo de nuevo.'
+            );
+          }
+        },
+        error: error => {
+          this.isDeletingProduct = false;
+          this.notificationService.error(
+            'Error al eliminar',
+            'Ocurrió un error inesperado. Inténtalo de nuevo.'
+          );
+        },
+      });
     }
   }
 
@@ -93,6 +115,7 @@ export class ProductsPageComponent implements OnInit {
   private closeDeleteModal(): void {
     this.showDeleteModal = false;
     this.productToDelete = null;
+    this.isDeletingProduct = false;
   }
 
   onProductSelected(product: Product): void {

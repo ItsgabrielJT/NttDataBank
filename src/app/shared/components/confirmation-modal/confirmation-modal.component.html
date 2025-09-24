@@ -21,7 +21,7 @@
 
       <!-- Botones de acción -->
       <div class="modal-actions">
-        <button type="button" class="btn btn-cancel" (click)="onCancel()">
+        <button type="button" class="btn btn-cancel" (click)="onCancel()" [disabled]="isLoading">
           {{ cancelText }}
         </button>
         <button
@@ -29,8 +29,10 @@
           class="btn btn-confirm"
           [ngClass]="'btn-' + type"
           (click)="onConfirm()"
+          [disabled]="isLoading"
         >
-          {{ confirmText }}
+          <span *ngIf="isLoading" class="loading-spinner"></span>
+          {{ isLoading ? 'Eliminando...' : confirmText }}
         </button>
       </div>
     </div>
