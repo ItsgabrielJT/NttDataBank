@@ -1,0 +1,104 @@
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+  <div class="form-grid">
+    <!-- ID Field -->
+    <div class="form-group">
+      <app-input
+        type="text"
+        label="ID del Producto"
+        [required]="true"
+        formControlName="id"
+        placeholder="Ej: trj-crd, cta-aho, inv-fnd"
+        [maxlength]="10"
+        [errorMessage]="isFieldInvalid('id') ? getFieldError('id') : ''"
+        helpText="Identificador único del producto (3-10 caracteres, debe ser único)"
+        [icon]="Info"
+        iconPosition="left"
+      ></app-input>
+    </div>
+
+    <!-- Logo Field -->
+    <div class="form-group">
+      <app-input
+        type="url"
+        label="URL del Logo"
+        [required]="true"
+        formControlName="logo"
+        placeholder="https://ejemplo.com/logo.jpg"
+        [errorMessage]="isFieldInvalid('logo') ? getFieldError('logo') : ''"
+        helpText="URL del logo del producto (debe empezar con http:// o https://)"
+        [icon]="Info"
+        iconPosition="left"
+      ></app-input>
+    </div>
+
+    <!-- Name Field -->
+    <div class="form-group form-group-full">
+      <app-input
+        type="text"
+        label="Nombre del Producto"
+        [required]="true"
+        formControlName="name"
+        placeholder="Ej: Tarjeta de Crédito Platinum"
+        [errorMessage]="isFieldInvalid('name') ? getFieldError('name') : ''"
+      ></app-input>
+    </div>
+
+    <!-- Description Field -->
+    <div class="form-group form-group-full">
+      <app-textarea
+        label="Descripción"
+        [required]="true"
+        formControlName="description"
+        placeholder="Describe las características y beneficios del producto"
+        [rows]="3"
+        [errorMessage]="isFieldInvalid('description') ? getFieldError('description') : ''"
+      ></app-textarea>
+    </div>
+
+    <!-- Date Release Field -->
+    <div class="form-group">
+      <app-date-picker
+        label="Fecha de Liberación"
+        [required]="true"
+        formControlName="date_release"
+        [min]="getTodayDate()"
+        (valueChange)="onFieldChange('date_release')"
+        [errorMessage]="isFieldInvalid('date_release') ? getFieldError('date_release') : ''"
+        helpText="Debe ser igual o mayor a la fecha actual"
+        [icon]="Calendar"
+        [showIcon]="true"
+      ></app-date-picker>
+    </div>
+
+    <!-- Date Revision Field -->
+    <div class="form-group">
+      <app-date-picker
+        label="Fecha de Revisión"
+        [required]="true"
+        formControlName="date_revision"
+        [min]="getMinRevisionDate()"
+        (valueChange)="onFieldChange('date_revision')"
+        [errorMessage]="isFieldInvalid('date_revision') ? getFieldError('date_revision') : ''"
+        helpText="Debe ser al menos un año posterior a la fecha de liberación"
+        [icon]="Calendar"
+        [showIcon]="true"
+      ></app-date-picker>
+    </div>
+  </div>
+
+  <!-- Form Actions -->
+  <div class="form-actions">
+    <app-button type="ghost" variant="outline" [icon]="X" (clicked)="onCancel()">
+      Cancelar
+    </app-button>
+    <app-button
+      type="primary"
+      buttonType="submit"
+      [icon]="Save"
+      [loading]="isSubmitting"
+      [disabled]="productForm.invalid || isSubmitting"
+    >
+      {{ isSubmitting ? 'Guardando...' : (product ? 'Actualizar' : 'Crear') + ' Producto' }}
+    </app-button>
+  </div>
+</form>

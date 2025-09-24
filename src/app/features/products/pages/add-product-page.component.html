@@ -1,0 +1,33 @@
+<div class="add-product-page">
+  <div class="page-container">
+    <!-- Header Section -->
+    <div class="page-header">
+      <div class="header-content">
+        <div class="title-section">
+          <h1>Nuevo Producto Bancario</h1>
+          <p>Agrega un nuevo producto al catálogo financiero</p>
+        </div>
+        <div class="action-section">
+          <app-button
+            type="secondary"
+            variant="outline"
+            size="md"
+            [icon]="ArrowLeft"
+            iconPosition="left"
+            (clicked)="goBack()"
+          >
+            Volver a Productos
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+      <app-product-form
+        [product]="null"
+        (productSubmit)="onProductSubmit($event)"
+      ></app-product-form>
+    </div>
+  </div>
+</div>
