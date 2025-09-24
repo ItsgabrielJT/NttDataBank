@@ -89,6 +89,20 @@
       }
     }
   }
+
+  .pagination-section {
+    margin-bottom: 2rem;
+
+    // Limitar el ancho de la paginación para que se mantenga dentro del contenedor
+    max-width: 100%;
+    overflow: hidden;
+
+    // Asegurar que la paginación no se extienda fuera del contenedor
+    app-products-pagination {
+      display: block;
+      max-width: 100%;
+    }
+  }
 }
 
 @media (max-width: 768px) {

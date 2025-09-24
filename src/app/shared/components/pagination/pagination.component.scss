@@ -1,5 +1,6 @@
 .pagination-container {
   width: 100%;
+  max-width: 100%;
   background: #ffffff;
   border-radius: 8px;
   margin-top: 1rem;
@@ -8,7 +9,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .pagination-info {
@@ -21,19 +24,20 @@
 .pagination-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   margin-top: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .items-per-page-control {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 6px;
+  font-size: 13px;
   color: #6b7280;
   font-family: 'Inter', sans-serif;
-  flex-shrink: 0;
+  flex-shrink: 1;
 
   label {
     white-space: nowrap;
@@ -42,17 +46,17 @@
 }
 
 .items-per-page-select {
-  padding: 6px 12px;
+  padding: 4px 8px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
   background-color: white;
   color: #374151;
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: 'Inter', sans-serif;
   font-weight: 500;
-  min-width: 60px;
+  min-width: 50px;
 
   &:focus {
     outline: none;
@@ -68,19 +72,19 @@
 .page-navigation {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
 .page-btn {
-  min-width: 32px;
-  height: 32px;
+  min-width: 28px;
+  height: 28px;
   border: 1px solid #d1d5db;
   background-color: white;
   color: #374151;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   transition: all 0.2s ease;
   display: flex;
@@ -121,10 +125,10 @@
 }
 
 .page-btn-nav {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  min-width: 32px;
-  height: 32px;
+  min-width: 28px;
+  height: 28px;
 
   &:hover:not(:disabled) {
     background-color: #f3f4f6;
