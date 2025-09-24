@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, combineLatest, map } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Observable, of } from 'rxjs';
 import { ProductService } from './product.service';
 import { Product, ProductCreateRequest, ProductUpdateRequest } from '@shared/models/product.model';
 
@@ -150,21 +150,36 @@ export class ProductsStateService {
     });
   }
 
-  updateProduct(id: string, product: ProductUpdateRequest): void {
-    this.productService.updateProduct(id, product).subscribe({
-      next: updatedProduct => {
-        const currentState = this.stateSubject.value;
-        const updatedProducts = currentState.products.map(p => (p.id === id ? updatedProduct : p));
-        const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);
+  updateProduct(
+    id: string,
+    product: ProductUpdateRequest
+  ): Observable<{ success: boolean; product?: Product; error?: string }> {
+    return new Observable(observer => {
+      this.productService.updateProduct(id, product).subscribe({
+        next: updatedProduct => {
+          const currentState = this.stateSubject.value;
+          const updatedProducts = currentState.products.map(p =>
+            p.id === id ? updatedProduct : p
+          );
+          const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);
 
-        this.updateState({
-          products: updatedProducts,
-          filteredProducts,
-        });
-      },
-      error: () => {
-        this.updateState({ error: 'Error al actualizar el producto' });
-      },
+          this.updateState({
+            products: updatedProducts,
+            filteredProducts,
+            error: null,
+          });
+
+          observer.next({ success: true, product: updatedProduct });
+          observer.complete();
+        },
+        error: error => {
+          const errorMessage =
+            error?.error?.message || error?.message || 'Error al actualizar el producto';
+          this.updateState({ error: errorMessage });
+          observer.next({ success: false, error: errorMessage });
+          observer.complete();
+        },
+      });
     });
   }
 

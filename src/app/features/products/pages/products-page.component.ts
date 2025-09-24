@@ -45,6 +45,7 @@ export class ProductsPageComponent implements OnInit {
   // Modal de edición
   showEditModal = false;
   productToEdit: Product | null = null;
+  isUpdatingProduct = false;
 
   ngOnInit(): void {
     this.productsState.loadProducts();
@@ -101,13 +102,34 @@ export class ProductsPageComponent implements OnInit {
   // Métodos para el modal de edición
   onProductUpdate(productUpdate: ProductUpdateRequest): void {
     if (this.productToEdit) {
-      this.productsState.updateProduct(this.productToEdit.id, productUpdate);
-      this.closeEditModal();
+      const productName = this.productToEdit.name;
+      this.isUpdatingProduct = true;
 
-      this.notificationService.success(
-        'Producto actualizado',
-        `El producto "${this.productToEdit.name}" ha sido actualizado exitosamente.`
-      );
+      this.productsState.updateProduct(this.productToEdit.id, productUpdate).subscribe({
+        next: result => {
+          this.isUpdatingProduct = false;
+
+          if (result.success) {
+            this.notificationService.success(
+              'Producto actualizado',
+              `El producto "${productName}" ha sido actualizado exitosamente.`
+            );
+            this.closeEditModal();
+          } else {
+            this.notificationService.error(
+              'Error al actualizar',
+              result.error || 'No se pudo actualizar el producto. Inténtalo de nuevo.'
+            );
+          }
+        },
+        error: error => {
+          this.isUpdatingProduct = false;
+          this.notificationService.error(
+            'Error al actualizar',
+            'Ocurrió un error inesperado. Inténtalo de nuevo.'
+          );
+        },
+      });
     }
   }
 
@@ -118,5 +140,6 @@ export class ProductsPageComponent implements OnInit {
   private closeEditModal(): void {
     this.showEditModal = false;
     this.productToEdit = null;
+    this.isUpdatingProduct = false;
   }
 }

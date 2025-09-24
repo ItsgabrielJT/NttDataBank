@@ -3,7 +3,9 @@
   <div class="modal-container" (click)="onModalClick($event)">
     <div class="modal-header">
       <h2>Editar Producto: {{ product?.name }}</h2>
-      <button type="button" class="close-button" (click)="onCancel()">✕</button>
+      <button type="button" class="close-button" (click)="onCancel()" [disabled]="isUpdating">
+        ✕
+      </button>
     </div>
     <div class="modal-body">
       <app-product-form

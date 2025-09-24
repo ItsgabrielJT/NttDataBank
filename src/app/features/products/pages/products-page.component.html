@@ -78,6 +78,7 @@
 <app-edit-product-modal
   [isOpen]="showEditModal"
   [product]="productToEdit"
+  [isUpdating]="isUpdatingProduct"
   (productUpdate)="onProductUpdate($event)"
   (cancel)="onEditCancel()"
 >
