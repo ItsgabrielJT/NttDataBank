@@ -1,4 +1,4 @@
-@import '@assets/styles/errors.scss';
+@use '@assets/styles/errors.scss' as *;
 
 .select-container {
   @extend .field-container;

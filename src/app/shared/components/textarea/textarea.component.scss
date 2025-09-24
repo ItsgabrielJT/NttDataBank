@@ -1,4 +1,4 @@
-@import '@assets/styles/errors.scss';
+@use '@assets/styles/errors.scss' as *;
 
 .textarea-container {
   @extend .field-container;
