@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 // Componentes reutilizables
+import { ConfirmationModalComponent } from './components/confirmation-modal/confirmation-modal.component';
 import { ButtonComponent } from './components/button/button.component';
 import { InputComponent } from './components/input/input.component';
 import { SelectComponent } from './components/select/select.component';
@@ -16,6 +17,7 @@ import { AlertComponent } from './components/alert/alert.component';
     ReactiveFormsModule,
     FormsModule,
     // Componentes standalone
+    ConfirmationModalComponent,
     ButtonComponent,
     InputComponent,
     SelectComponent,
@@ -27,6 +29,7 @@ import { AlertComponent } from './components/alert/alert.component';
     ReactiveFormsModule,
     FormsModule,
     // Componentes reutilizables
+    ConfirmationModalComponent,
     ButtonComponent,
     InputComponent,
     SelectComponent,

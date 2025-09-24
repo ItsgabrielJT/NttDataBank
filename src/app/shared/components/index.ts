@@ -18,3 +18,4 @@ export type { AlertType } from './alert/alert.component';
 export type { PaginationConfig } from './pagination/pagination.component';
 export type { TableColumn, TableAction, TableConfig } from './table/table.component';
 export type { NotificationType, NotificationConfig } from './notification/notification.component';
+export { ConfirmationModalComponent } from './confirmation-modal/confirmation-modal.component';

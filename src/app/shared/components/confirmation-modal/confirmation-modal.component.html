@@ -1,0 +1,38 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onBackdropClick($event)">
+  <div class="modal-container">
+    <div class="modal-content">
+      <!-- Icono de advertencia -->
+      <div class="modal-icon">
+        <div class="icon-container" [ngClass]="'icon-' + type">
+          <lucide-angular [img]="AlertTriangle" size="24"></lucide-angular>
+        </div>
+      </div>
+
+      <!-- Título -->
+      <h3 class="modal-title">{{ title }}</h3>
+
+      <!-- Mensaje principal -->
+      <p class="modal-message" [innerHTML]="message"></p>
+
+      <!-- Mensaje de advertencia -->
+      <p class="modal-warning">
+        Esta acción no se puede deshacer y eliminará permanentemente toda la información asociada.
+      </p>
+
+      <!-- Botones de acción -->
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" (click)="onCancel()">
+          {{ cancelText }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-confirm"
+          [ngClass]="'btn-' + type"
+          (click)="onConfirm()"
+        >
+          {{ confirmText }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
