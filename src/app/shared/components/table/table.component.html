@@ -26,8 +26,8 @@
     </thead>
 
     <tbody>
-      <!-- Skeleton diferido -->
-      @defer (when config.loading && config.showSkeleton) {
+      <!-- Skeleton -->
+      @if (config.loading && config.showSkeleton) {
         @for (_ of skeletonItems(); track $index) {
           <tr class="skeleton-row">
             @for (_ of config.columns; track $index) {
@@ -42,8 +42,8 @@
         }
       }
 
-      <!-- Data diferida -->
-      @defer (when !config.loading && hasData()) {
+      <!-- Data -->
+      @if (!config.loading && hasData()) {
         @for (item of data; track item.id) {
           <tr class="table-row" (click)="onRowClick(item)">
             @for (column of config.columns; track column.key) {
@@ -86,8 +86,8 @@
         }
       }
 
-      <!-- Empty state diferido -->
-      @defer (when !config.loading && !hasData()) {
+      <!-- Empty state -->
+      @if (!config.loading && !hasData()) {
         <tr class="empty-row">
           <td [attr.colspan]="config.columns.length + (hasActions() ? 1 : 0)" class="empty-cell">
             <div class="empty-message">{{ config.emptyMessage }}</div>

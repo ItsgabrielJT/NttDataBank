@@ -1,5 +1,21 @@
+<!-- Modal de confirmación de eliminación -->
+@if (showDeleteModal) {
+  <app-confirmation-modal
+    [isOpen]="showDeleteModal"
+    [title]="'Eliminar Producto'"
+    [message]="'¿Estás seguro de que deseas eliminar el producto &quot;' + (productToDelete?.name || '') + '&quot;?'"
+    [type]="'danger'"
+    [confirmText]="'Eliminar'"
+    [cancelText]="'Cancelar'"
+    [isLoading]="isDeletingProduct"
+    (confirmed)="onDeleteConfirmed()"
+    (cancelled)="onDeleteCancelled()"
+  >
+  </app-confirmation-modal>
+}
+
 <!-- Modal de edición de producto -->
-@defer (when showEditModal) {
+@if (showEditModal) {
   <app-edit-product-modal
     [isOpen]="showEditModal"
     [product]="productToEdit"
@@ -42,18 +58,14 @@
 
     <section class="table-section">
       <div class="table-header"><h2>Lista de Productos</h2></div>
-      @defer (when paginated?.length || loading) {
-        <app-products-table
-          [products]="paginated || []"
-          [loading]="loading || false"
-          (productSelected)="onProductSelected($event)"
-          (productEdit)="onProductEdit($event)"
-          (productDelete)="onProductDelete($event)"
-        >
-        </app-products-table>
-      } @placeholder {
-        <div class="table-skeleton">Cargando productos...</div>
-      }
+      <app-products-table
+        [products]="paginated || []"
+        [loading]="loading || false"
+        (productSelected)="onProductSelected($event)"
+        (productEdit)="onProductEdit($event)"
+        (productDelete)="onProductDelete($event)"
+      >
+      </app-products-table>
     </section>
 
     <section class="pagination-section">
