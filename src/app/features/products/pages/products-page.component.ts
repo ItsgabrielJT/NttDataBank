@@ -8,6 +8,7 @@ import { ProductsStateService } from '../services/products-state.service';
 import { Product } from '@shared/models/product.model';
 import { ConfirmationModalComponent, ButtonComponent } from '@shared/components';
 import { NotificationService } from '@shared/services';
+import { Plus } from 'lucide-angular';
 
 @Component({
   selector: 'app-products-page',
@@ -25,6 +26,7 @@ import { NotificationService } from '@shared/services';
   styleUrls: ['./products-page.component.scss'],
 })
 export class ProductsPageComponent implements OnInit {
+  readonly Plus = Plus;
   private productsState = inject(ProductsStateService);
   private notificationService = inject(NotificationService);
 
