@@ -28,7 +28,7 @@ export function productRevisionDateValidator(): ValidatorFn {
     // ajustar la fecha esperada al 28 de febrero
     if (releaseDate.getMonth() === 1 && releaseDate.getDate() === 29) {
       const nextYear = releaseDate.getFullYear() + 1;
-      const isLeapYear = (nextYear % 4 === 0 && nextYear % 100 !== 0) || (nextYear % 400 === 0);
+      const isLeapYear = (nextYear % 4 === 0 && nextYear % 100 !== 0) || nextYear % 400 === 0;
       if (!isLeapYear) {
         expectedRevisionDate.setMonth(1); // Febrero
         expectedRevisionDate.setDate(28); // 28 de febrero
