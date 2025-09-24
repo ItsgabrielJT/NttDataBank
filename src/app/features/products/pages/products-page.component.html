@@ -1,7 +1,18 @@
+<!-- Modal de edición de producto -->
+@defer (when showEditModal) {
+  <app-edit-product-modal
+    [isOpen]="showEditModal"
+    [product]="productToEdit"
+    [isUpdating]="isUpdatingProduct"
+    (productUpdate)="onProductUpdate($event)"
+    (cancel)="onEditCancel()"
+  >
+  </app-edit-product-modal>
+}
+
 <div class="products-page">
   <div class="page-container">
-    <!-- Header Section -->
-    <div class="page-header">
+    <header class="page-header">
       <div class="header-content">
         <div class="title-section">
           <h1>Productos Bancarios</h1>
@@ -13,74 +24,45 @@
           </app-button>
         </div>
       </div>
-    </div>
+    </header>
 
-    <!-- Search and Results Section -->
-    <div class="search-section">
+    <section class="search-section">
       <div class="search-container">
         <app-products-search (searchChange)="onSearchChange($event)"></app-products-search>
+        @let paginated = paginatedProducts$ | async;
+        @let filtered = filteredProducts$ | async;
+        @let loading = loading$ | async;
+
         <div class="results-info">
-          <span class="results-count"
-            >{{ (paginatedProducts$ | async)?.length || 0 }} resultados</span
-          >
-          <span class="total-products"
-            >de {{ (filteredProducts$ | async)?.length || 0 }} productos</span
-          >
+          <span class="results-count">{{ paginated?.length || 0 }} resultados</span>
+          <span class="total-products">de {{ filtered?.length || 0 }} productos</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Products Table Section -->
-    <div class="table-section">
-      <div class="table-header">
-        <h2>Lista de Productos</h2>
-      </div>
-      <app-products-table
-        [products]="(paginatedProducts$ | async) || []"
-        [loading]="(loading$ | async) || false"
-        (productSelected)="onProductSelected($event)"
-        (productEdit)="onProductEdit($event)"
-        (productDelete)="onProductDelete($event)"
-      >
-      </app-products-table>
-    </div>
+    <section class="table-section">
+      <div class="table-header"><h2>Lista de Productos</h2></div>
+      @defer (when paginated?.length || loading) {
+        <app-products-table
+          [products]="paginated || []"
+          [loading]="loading || false"
+          (productSelected)="onProductSelected($event)"
+          (productEdit)="onProductEdit($event)"
+          (productDelete)="onProductDelete($event)"
+        >
+        </app-products-table>
+      } @placeholder {
+        <div class="table-skeleton">Cargando productos...</div>
+      }
+    </section>
 
-    <!-- Pagination Section -->
-    <div class="pagination-section">
+    <section class="pagination-section">
       <app-products-pagination
-        [totalItems]="(filteredProducts$ | async)?.length || 0"
+        [totalItems]="filtered?.length || 0"
         (pageChange)="onPageChange($event)"
         (itemsPerPageChange)="onItemsPerPageChange($event)"
       >
       </app-products-pagination>
-    </div>
+    </section>
   </div>
-
-  <!-- Modal de confirmación de eliminación -->
-  <app-confirmation-modal
-    [isOpen]="showDeleteModal"
-    title="Confirmar Eliminación"
-    [message]="
-      '¿Estás seguro de que deseas eliminar el producto &quot;' +
-      (productToDelete?.name || '') +
-      '&quot;?'
-    "
-    confirmText="Eliminar"
-    cancelText="Cancelar"
-    type="danger"
-    [isLoading]="isDeletingProduct"
-    (confirmed)="onDeleteConfirmed()"
-    (cancelled)="onDeleteCancelled()"
-  >
-  </app-confirmation-modal>
 </div>
-
-<!-- Modal de edición de producto -->
-<app-edit-product-modal
-  [isOpen]="showEditModal"
-  [product]="productToEdit"
-  [isUpdating]="isUpdatingProduct"
-  (productUpdate)="onProductUpdate($event)"
-  (cancel)="onEditCancel()"
->
-</app-edit-product-modal>

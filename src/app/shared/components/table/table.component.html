@@ -2,78 +2,98 @@
   <table class="data-table">
     <thead>
       <tr>
-        <th
-          *ngFor="let column of config.columns"
-          [class]="getColumnClasses(column)"
-          [style.width]="column.width"
-          (click)="onSort(column)"
-        >
-          <span class="table-header-content">
-            {{ column.label }}
-            <span *ngIf="column.sortable" class="sort-indicator">
-              {{ getSortIcon(column) }}
+        @for (column of config.columns; track column.key) {
+          <th
+            [class]="getColumnClasses(column)"
+            [style.width]="column.width"
+            (click)="column.sortable && onSort(column)"
+          >
+            <span class="table-header-content">
+              {{ column.label }}
+              @if (column.sortable) {
+                <span class="sort-indicator">
+                  {{ getSortIcon(column) }}
+                </span>
+              }
             </span>
-          </span>
-        </th>
-        <th *ngIf="hasActions" class="table-header-cell table-header-actions">Acciones</th>
+          </th>
+        }
+
+        @if (hasActions) {
+          <th class="table-header-cell table-header-actions">Acciones</th>
+        }
       </tr>
     </thead>
+
     <tbody>
-      <!-- Loading skeleton -->
-      <ng-container *ngIf="config.loading && config.showSkeleton">
-        <tr class="skeleton-row" *ngFor="let item of skeletonItems">
-          <td *ngFor="let column of config.columns" class="table-cell">
-            <div class="skeleton-content"></div>
-          </td>
-          <td *ngIf="hasActions" class="table-cell table-cell-actions">
-            <div class="skeleton-actions"></div>
+      <!-- Skeleton diferido -->
+      @defer (when config.loading && config.showSkeleton) {
+        @for (_ of skeletonItems; track $index) {
+          <tr class="skeleton-row">
+            @for (_ of config.columns; track $index) {
+              <td class="table-cell"><div class="skeleton-content"></div></td>
+            }
+            @if (hasActions) {
+              <td class="table-cell table-cell-actions">
+                <div class="skeleton-actions"></div>
+              </td>
+            }
+          </tr>
+        }
+      }
+
+      <!-- Data diferida -->
+      @defer (when !config.loading && hasData) {
+        @for (item of data; track item.id) {
+          <tr class="table-row" (click)="onRowClick(item)">
+            @for (column of config.columns; track column.key) {
+              <td [class]="getCellClasses(column)">
+                @if (column.template) {
+                  <ng-container
+                    *ngTemplateOutlet="
+                      column.template;
+                      context: { $implicit: item, column: column }
+                    "
+                  ></ng-container>
+                } @else {
+                  {{ item[column.key] }}
+                }
+              </td>
+            }
+
+            @if (hasActions) {
+              <td class="table-cell table-cell-actions">
+                <div class="table-actions">
+                  @for (action of config.actions; track action.key ?? action.label) {
+                    <button
+                      [class]="getActionClasses(action)"
+                      [disabled]="action.disabled"
+                      (click)="onActionClick(action, item, $event)"
+                      [title]="action.label"
+                      type="button"
+                    >
+                      @if (action.icon) {
+                        <lucide-angular [img]="action.icon" size="16"></lucide-angular>
+                      } @else {
+                        <span>{{ action.label }}</span>
+                      }
+                    </button>
+                  }
+                </div>
+              </td>
+            }
+          </tr>
+        }
+      }
+
+      <!-- Empty state diferido -->
+      @defer (when !config.loading && !hasData) {
+        <tr class="empty-row">
+          <td [attr.colspan]="config.columns.length + (hasActions ? 1 : 0)" class="empty-cell">
+            <div class="empty-message">{{ config.emptyMessage }}</div>
           </td>
         </tr>
-      </ng-container>
-
-      <!-- Data rows -->
-      <ng-container *ngIf="!config.loading">
-        <tr
-          *ngFor="let item of data; trackBy: trackByIndex"
-          class="table-row"
-          (click)="onRowClick(item)"
-        >
-          <td *ngFor="let column of config.columns" [class]="getCellClasses(column)">
-            <ng-container *ngIf="column.template; else defaultCell">
-              <ng-container
-                *ngTemplateOutlet="column.template; context: { $implicit: item, column: column }"
-              ></ng-container>
-            </ng-container>
-            <ng-template #defaultCell>
-              {{ item[column.key] }}
-            </ng-template>
-          </td>
-          <td *ngIf="hasActions" class="table-cell table-cell-actions">
-            <div class="table-actions">
-              <button
-                *ngFor="let action of config.actions"
-                [class]="getActionClasses(action)"
-                [disabled]="action.disabled"
-                (click)="onActionClick(action, item, $event)"
-                [title]="action.label"
-                type="button"
-              >
-                <lucide-angular *ngIf="action.icon" [img]="action.icon" size="16"></lucide-angular>
-                <span *ngIf="!action.icon">{{ action.label }}</span>
-              </button>
-            </div>
-          </td>
-        </tr>
-      </ng-container>
-
-      <!-- Empty state -->
-      <tr *ngIf="!config.loading && !hasData" class="empty-row">
-        <td [attr.colspan]="config.columns.length + (hasActions ? 1 : 0)" class="empty-cell">
-          <div class="empty-message">
-            {{ config.emptyMessage }}
-          </div>
-        </td>
-      </tr>
+      }
     </tbody>
   </table>
 </div>
