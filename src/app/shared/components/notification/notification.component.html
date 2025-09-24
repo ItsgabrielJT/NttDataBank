@@ -1,0 +1,27 @@
+<div
+  [class]="notificationClasses"
+  (click)="onClick()"
+  role="alert"
+  [attr.aria-live]="config.type === 'error' ? 'assertive' : 'polite'"
+>
+  <div class="notification-content">
+    <div class="notification-icon">
+      <lucide-angular [img]="icon" size="20"></lucide-angular>
+    </div>
+
+    <div class="notification-body">
+      <div class="notification-title">{{ config.title }}</div>
+      <div class="notification-message">{{ config.message }}</div>
+    </div>
+
+    <button
+      *ngIf="config.showCloseButton"
+      class="notification-close"
+      (click)="close(); $event.stopPropagation()"
+      type="button"
+      [attr.aria-label]="'Cerrar notificación'"
+    >
+      <lucide-angular [img]="X" size="16"></lucide-angular>
+    </button>
+  </div>
+</div>
