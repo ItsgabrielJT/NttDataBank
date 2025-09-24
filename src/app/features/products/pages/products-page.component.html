@@ -21,7 +21,7 @@
         <app-products-search (searchChange)="onSearchChange($event)"></app-products-search>
         <div class="results-info">
           <span class="results-count"
-            >{{ (filteredProducts$ | async)?.length || 0 }} resultados</span
+            >{{ (paginatedProducts$ | async)?.length || 0 }} resultados</span
           >
           <span class="total-products"
             >de {{ (filteredProducts$ | async)?.length || 0 }} productos</span
