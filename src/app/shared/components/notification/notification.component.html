@@ -6,11 +6,7 @@
 >
   <div class="notification-content">
     <div class="notification-icon">
-      @defer (on viewport) {
-        <lucide-angular [img]="icon()" size="20"></lucide-angular>
-      } @placeholder {
-        <div class="icon-placeholder"></div>
-      }
+      <lucide-angular [img]="icon()" size="20"></lucide-angular>
     </div>
 
     <div class="notification-body">
@@ -25,11 +21,7 @@
         type="button"
         [attr.aria-label]="'Cerrar notificación'"
       >
-        @defer (on interaction) {
-          <lucide-angular [img]="X" size="16"></lucide-angular>
-        } @placeholder {
-          <span>×</span>
-        }
+        <lucide-angular [img]="X" size="16"></lucide-angular>
       </button>
     }
   </div>

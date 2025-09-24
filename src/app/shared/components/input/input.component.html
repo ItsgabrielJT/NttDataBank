@@ -11,11 +11,7 @@
   <div class="input-wrapper">
     @if (icon && iconPosition === 'left') {
       <div class="input-icon input-icon-left">
-        @defer (on viewport) {
-          <lucide-angular [img]="icon" size="16"></lucide-angular>
-        } @placeholder {
-          <div class="icon-placeholder"></div>
-        }
+        <lucide-angular [img]="icon" size="16"></lucide-angular>
       </div>
     }
 
@@ -47,21 +43,13 @@
         (click)="togglePasswordVisibility()"
         [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
       >
-        @defer (on interaction) {
-          <lucide-angular [img]="showPassword ? EyeOff : Eye" size="16"></lucide-angular>
-        } @placeholder {
-          <div class="eye-placeholder">👁</div>
-        }
+        <lucide-angular [img]="showPassword ? EyeOff : Eye" size="16"></lucide-angular>
       </button>
     }
 
     @if (icon && iconPosition === 'right') {
       <div class="input-icon input-icon-right">
-        @defer (on viewport) {
-          <lucide-angular [img]="icon" size="16"></lucide-angular>
-        } @placeholder {
-          <div class="icon-placeholder"></div>
-        }
+        <lucide-angular [img]="icon" size="16"></lucide-angular>
       </div>
     }
   </div>

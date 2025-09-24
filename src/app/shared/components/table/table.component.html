@@ -73,11 +73,7 @@
                       type="button"
                     >
                       @if (action.icon) {
-                        @defer (on interaction) {
-                          <lucide-angular [img]="action.icon" size="16"></lucide-angular>
-                        } @placeholder {
-                          <span>🔧</span>
-                        }
+                        <lucide-angular [img]="action.icon" size="16"></lucide-angular>
                       } @else {
                         <span>{{ action.label }}</span>
                       }

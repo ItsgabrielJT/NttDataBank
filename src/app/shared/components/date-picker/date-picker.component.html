@@ -11,11 +11,7 @@
   <div class="date-wrapper">
     @if (showIcon) {
       <div class="date-icon">
-        @defer (on viewport) {
-          <lucide-angular [img]="icon" size="16"></lucide-angular>
-        } @placeholder {
-          <div class="icon-placeholder"></div>
-        }
+        <lucide-angular [img]="icon" size="16"></lucide-angular>
       </div>
     }
 
