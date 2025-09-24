@@ -6,12 +6,26 @@
 }
 
 .app-header {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
   padding: 1.5rem 2rem;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   .header-content {
-    margin: 0 auto;
+    margin: 0;
+    max-width: none;
   }
 
   .logo-section {
@@ -53,8 +67,86 @@
   }
 }
 
+// Responsive design para el header
+@media (max-width: 768px) {
+  .app-header {
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+
+    .header-content {
+      margin: 0;
+      max-width: none;
+    }
+
+    .logo-section {
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .brand-info {
+      h1 {
+        font-size: 1.25rem;
+      }
+
+      p {
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  .app-main {
+    margin-top: 120px; // Ajustar para el header flotante en tablet
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+
+    .header-content {
+      margin: 0;
+      max-width: none;
+    }
+
+    .logo-section {
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .brand-info {
+      h1 {
+        font-size: 1.125rem;
+      }
+
+      p {
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  .app-main {
+    margin-top: 100px; // Ajustar para el header flotante en móvil pequeño
+  }
+}
+
 .app-main {
   flex: 1;
   background-color: #ffffff;
   padding: 0;
+  margin-top: 140px; // Espacio para el header flotante redondeado
 }
