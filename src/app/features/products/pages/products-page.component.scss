@@ -143,6 +143,16 @@
         justify-content: center;
       }
     }
+
+    .pagination-section {
+      margin-bottom: 3rem; // Más espacio en móvil para evitar superposición
+
+      app-products-pagination {
+        ::ng-deep .pagination-container {
+          margin-top: 2rem; // Espacio adicional en móvil
+        }
+      }
+    }
   }
 }
 
@@ -160,6 +170,21 @@
 
         p {
           font-size: 0.875rem;
+        }
+      }
+    }
+
+    .table-section {
+      margin-bottom: 3rem; // Más espacio antes de la paginación
+    }
+
+    .pagination-section {
+      margin-bottom: 4rem; // Máximo espacio en móviles muy pequeños
+
+      app-products-pagination {
+        ::ng-deep .pagination-container {
+          margin-top: 3rem; // Espacio máximo en móviles pequeños
+          padding: 1.25rem;
         }
       }
     }
