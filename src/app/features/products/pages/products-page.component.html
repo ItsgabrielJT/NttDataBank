@@ -1,0 +1,75 @@
+<div class="products-page">
+  <div class="page-container">
+    <!-- Header Section -->
+    <div class="page-header">
+      <div class="header-content">
+        <div class="title-section">
+          <h1>Productos Bancarios</h1>
+          <p>Gestiona el catálogo de productos financieros</p>
+        </div>
+        <div class="action-section">
+          <app-button type="primary" size="md" routerLink="/products/add" icon="plus">
+            Nuevo Producto
+          </app-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Results Section -->
+    <div class="search-section">
+      <div class="search-container">
+        <app-products-search (searchChange)="onSearchChange($event)"></app-products-search>
+        <div class="results-info">
+          <span class="results-count"
+            >{{ (filteredProducts$ | async)?.length || 0 }} resultados</span
+          >
+          <span class="total-products"
+            >de {{ (filteredProducts$ | async)?.length || 0 }} productos</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Table Section -->
+    <div class="table-section">
+      <div class="table-header">
+        <h2>Lista de Productos</h2>
+      </div>
+      <app-products-table
+        [products]="(paginatedProducts$ | async) || []"
+        [loading]="(loading$ | async) || false"
+        (productSelected)="onProductSelected($event)"
+        (productEdit)="onProductEdit($event)"
+        (productDelete)="onProductDelete($event)"
+      >
+      </app-products-table>
+    </div>
+
+    <!-- Pagination Section -->
+    <div class="pagination-section">
+      <app-products-pagination
+        [totalItems]="(filteredProducts$ | async)?.length || 0"
+        (pageChange)="onPageChange($event)"
+        (itemsPerPageChange)="onItemsPerPageChange($event)"
+      >
+      </app-products-pagination>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación de eliminación -->
+  <app-confirmation-modal
+    [isOpen]="showDeleteModal"
+    title="Confirmar Eliminación"
+    [message]="
+      '¿Estás seguro de que deseas eliminar el producto &quot;' +
+      (productToDelete?.name || '') +
+      '&quot;?'
+    "
+    confirmText="Eliminar"
+    cancelText="Cancelar"
+    type="danger"
+    (confirmed)="onDeleteConfirmed()"
+    (cancelled)="onDeleteCancelled()"
+  >
+  </app-confirmation-modal>
+</div>

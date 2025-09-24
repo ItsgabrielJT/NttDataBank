@@ -1,0 +1,29 @@
+<ng-template #logoTemplate let-product>
+  <div
+    *ngIf="product.logo && isValidImageUrl(product.logo); else fallbackLogo"
+    class="product-logo"
+  >
+    <img
+      [src]="product.logo"
+      [alt]="product.name"
+      class="product-logo-image"
+      (error)="onImageError($event)"
+    />
+  </div>
+  <ng-template #fallbackLogo>
+    <div class="product-logo">
+      {{ getInitials(product.name) }}
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #dateTemplate let-product let-column="column">
+  {{ product[column.key] | date: 'dd/MM/yyyy' }}
+</ng-template>
+
+<app-table
+  [config]="tableConfig"
+  [data]="products"
+  (rowClick)="onRowClick($event)"
+  (actionClick)="onActionClick($event)"
+></app-table>
