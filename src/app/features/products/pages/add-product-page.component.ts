@@ -5,8 +5,8 @@ import { LucideAngularModule, ArrowLeft } from 'lucide-angular';
 import { ProductFormComponent } from '../components/product-form/product-form.component';
 import { ProductCreateRequest, ProductUpdateRequest } from '@shared/models/product.model';
 import { ProductsStateService } from '../services/products-state.service';
-import { NotificationService } from '@shared/services';
-import { ButtonComponent } from '@shared/components';
+import { NotificationService } from '@shared/services/notification.service';
+import { ButtonComponent } from '@shared/components/button/button.component';
 import { Subscription } from 'rxjs';
 
 @Component({

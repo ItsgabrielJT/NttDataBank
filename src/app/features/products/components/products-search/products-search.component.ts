@@ -1,6 +1,6 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SearchInputComponent } from '@shared/components';
+import { SearchInputComponent } from '@shared/components/search-input/search-input.component';
 
 @Component({
   selector: 'app-products-search',

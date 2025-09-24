@@ -8,8 +8,9 @@ import { EditProductModalComponent } from '../components/edit-product-modal/edit
 import { ProductsStateService } from '../services/products-state.service';
 import { ProductService } from '../services/product.service';
 import { Product, ProductUpdateRequest } from '@shared/models/product.model';
-import { ConfirmationModalComponent, ButtonComponent } from '@shared/components';
-import { NotificationService } from '@shared/services';
+import { ConfirmationModalComponent } from '@shared/components/confirmation-modal/confirmation-modal.component';
+import { ButtonComponent } from '@shared/components/button/button.component';
+import { NotificationService } from '@shared/services/notification.service';
 import { Plus } from 'lucide-angular';
 
 @Component({

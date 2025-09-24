@@ -2,7 +2,12 @@ import { Component, Input, Output, EventEmitter, TemplateRef, ViewChild } from '
 import { CommonModule } from '@angular/common';
 import { Product } from '@shared/models/product.model';
 import { LucideAngularModule, Info, Trash2, Pencil } from 'lucide-angular';
-import { TableComponent, TableConfig, TableColumn, TableAction } from '@shared/components';
+import {
+  TableComponent,
+  TableConfig,
+  TableColumn,
+  TableAction,
+} from '@shared/components/table/table.component';
 
 @Component({
   selector: 'app-products-table',

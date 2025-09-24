@@ -1,6 +1,9 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent, PaginationConfig } from '@shared/components';
+import {
+  PaginationComponent,
+  PaginationConfig,
+} from '@shared/components/pagination/pagination.component';
 
 @Component({
   selector: 'app-products-pagination',

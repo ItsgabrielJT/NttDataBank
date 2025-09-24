@@ -9,12 +9,10 @@ import { uniqueProductIdValidator } from '@features/products/validators/unique-p
 import { productRevisionDateValidator } from '@features/products/validators/product-revision-date.validator';
 import { futureDateValidator } from '@shared/validators/common/future-date.validator';
 import { urlValidator } from '@shared/validators/common/url.validator';
-import {
-  InputComponent,
-  TextareaComponent,
-  DatePickerComponent,
-  ButtonComponent,
-} from '@shared/components';
+import { InputComponent } from '@shared/components/input/input.component';
+import { TextareaComponent } from '@shared/components/textarea/textarea.component';
+import { DatePickerComponent } from '@shared/components/date-picker/date-picker.component';
+import { ButtonComponent } from '@shared/components/button/button.component';
 
 @Component({
   selector: 'app-product-form',
