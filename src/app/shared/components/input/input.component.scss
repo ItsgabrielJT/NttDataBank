@@ -1,127 +1,77 @@
+@import '@assets/styles/errors.scss';
+
 .input-container {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
+  @extend .field-container;
 }
 
 .input-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: #374151;
-  margin-bottom: 2px;
-
-  .required-asterisk {
-    color: #dc2626;
-    margin-left: 2px;
-  }
+  @extend .field-label;
 }
 
 .input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
+  @extend .field-wrapper;
 }
 
 .input-field {
-  font-family: 'Inter', sans-serif;
-  width: 100%;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: white;
-  color: #111827;
-  transition: all 0.2s ease;
-
-  &:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-  }
-
-  &::placeholder {
-    color: #9ca3af;
-  }
-
-  &:disabled {
-    background-color: #f9fafb;
-    color: #6b7280;
-    cursor: not-allowed;
-  }
-
-  &:read-only {
-    background-color: #f9fafb;
-    cursor: default;
-  }
+  @extend .field-base;
 }
 
 // Tamaños
 .input-sm {
-  padding: 6px 12px;
-  font-size: 12px;
-  min-height: 32px;
+  @extend .field-sm;
 }
 
 .input-md {
-  padding: 8px 12px;
-  font-size: 14px;
-  min-height: 36px;
+  @extend .field-md;
 }
 
 .input-lg {
-  padding: 12px 16px;
-  font-size: 16px;
-  min-height: 44px;
+  @extend .field-lg;
 }
 
 // Estados
 .input-error {
-  border-color: #dc2626;
+  @extend .error-field;
+
+  // Estilos específicos para asegurar que el borde se muestre en rojo
+  border-color: #dc2626 !important;
 
   &:focus {
-    border-color: #dc2626;
-    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
   }
 }
 
 .input-focused {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  @extend .field-focused;
 }
 
 .input-disabled {
-  background-color: #f9fafb;
-  color: #6b7280;
-  cursor: not-allowed;
+  @extend .field-disabled;
 }
 
 // Iconos
 .input-with-left-icon {
-  padding-left: 40px;
+  @extend .field-with-left-icon;
 }
 
 .input-with-right-icon {
-  padding-right: 40px;
+  @extend .field-with-right-icon;
 }
 
 .input-with-password-toggle {
-  padding-right: 40px;
+  @extend .field-with-right-icon;
 }
 
 .input-icon {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #6b7280;
-  pointer-events: none;
-  z-index: 1;
+  @extend .field-icon;
 
   &.input-icon-left {
-    left: 12px;
+    @extend .field-icon-left;
   }
 
   &.input-icon-right {
-    right: 12px;
+    @extend .field-icon-right;
   }
 }
 
@@ -153,58 +103,20 @@
 
 // Mensajes
 .input-help {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  color: #6b7280;
-  margin-top: 2px;
-  line-height: 1.6;
+  @extend .help-message;
 }
 
 .input-error-message {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  color: #dc2626;
-  margin-top: 2px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  line-height: 1.6;
+  @extend .error-message;
+
+  // Estilos específicos para asegurar que se muestren en rojo
+  color: #dc2626 !important;
 
   &::before {
     content: '⚠';
     font-size: 12px;
+    color: #dc2626 !important;
   }
 }
 
-// Responsive
-@media (max-width: 640px) {
-  .input-lg {
-    padding: 10px 12px;
-    font-size: 14px;
-    min-height: 40px;
-  }
-
-  .input-with-left-icon {
-    padding-left: 36px;
-  }
-
-  .input-with-right-icon {
-    padding-right: 36px;
-  }
-
-  .input-with-password-toggle {
-    padding-right: 36px;
-  }
-
-  .input-icon {
-    &.input-icon-left {
-      left: 10px;
-    }
-
-    &.input-icon-right {
-      right: 10px;
-    }
-  }
-}
+// Los estilos responsivos están incluidos en errors.scss

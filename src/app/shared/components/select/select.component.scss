@@ -1,22 +1,12 @@
+@import '@assets/styles/errors.scss';
+
 .select-container {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
+  @extend .field-container;
   position: relative;
 }
 
 .select-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: #374151;
-  margin-bottom: 2px;
-
-  .required-asterisk {
-    color: #dc2626;
-    margin-left: 2px;
-  }
+  @extend .field-label;
 }
 
 .select-wrapper {
@@ -24,18 +14,8 @@
 }
 
 .select-field {
-  width: 100%;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: white;
+  @extend .field-base;
   cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-  }
 
   &:hover:not(.select-disabled) {
     border-color: #9ca3af;
@@ -107,26 +87,24 @@
 
 // Estados
 .select-error {
-  border-color: #dc2626;
+  @extend .error-field;
+  border-color: #dc2626 !important;
 
   &:focus {
-    border-color: #dc2626;
-    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
   }
 }
 
 .select-focused {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  @extend .field-focused;
 }
 
 .select-disabled {
-  background-color: #f9fafb;
-  color: #6b7280;
-  cursor: not-allowed;
+  @extend .field-disabled;
 
   .select-text {
-    color: #6b7280;
+    color: var(--text-disabled);
   }
 }
 
@@ -137,20 +115,7 @@
 
 // Dropdown
 .select-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: white;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  z-index: 50;
-  margin-top: 4px;
-  max-height: 200px;
-  overflow: hidden;
+  @extend .dropdown-base;
 }
 
 .select-search {
@@ -180,26 +145,7 @@
 }
 
 .select-option {
-  display: flex;
-  align-items: center;
-  padding: 8px 12px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  gap: 8px;
-
-  &:hover:not(.disabled) {
-    background-color: #f3f4f6;
-  }
-
-  &.selected {
-    background-color: #eff6ff;
-    color: #2563eb;
-  }
-
-  &.disabled {
-    color: #9ca3af;
-    cursor: not-allowed;
-  }
+  @extend .dropdown-option;
 }
 
 .select-checkbox {
@@ -227,42 +173,18 @@
 
 // Mensajes
 .select-help {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  color: #6b7280;
-  margin-top: 2px;
-  line-height: 1.6;
+  @extend .help-message;
 }
 
 .select-error-message {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  color: #dc2626;
-  margin-top: 2px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  line-height: 1.6;
+  @extend .error-message;
+  color: #dc2626 !important;
 
   &::before {
     content: '⚠';
     font-size: 12px;
+    color: #dc2626 !important;
   }
 }
 
-// Responsive
-@media (max-width: 640px) {
-  .select-lg .select-content {
-    padding: 10px 12px;
-  }
-
-  .select-dropdown {
-    max-height: 150px;
-  }
-
-  .select-options {
-    max-height: 120px;
-  }
-}
+// Los estilos responsivos están incluidos en errors.scss
