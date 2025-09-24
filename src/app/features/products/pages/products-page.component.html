@@ -3,7 +3,11 @@
   <app-confirmation-modal
     [isOpen]="showDeleteModal"
     [title]="'Eliminar Producto'"
-    [message]="'¿Estás seguro de que deseas eliminar el producto &quot;' + (productToDelete?.name || '') + '&quot;?'"
+    [message]="
+      '¿Estás seguro de que deseas eliminar el producto &quot;' +
+      (productToDelete?.name || '') +
+      '&quot;?'
+    "
     [type]="'danger'"
     [confirmText]="'Eliminar'"
     [cancelText]="'Cancelar'"
