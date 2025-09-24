@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { InputComponent } from './input.component';
+import { LucideAngularModule, Search, Eye, EyeOff } from 'lucide-angular';
 
 /**
  * Pruebas unitarias para InputComponent
@@ -20,7 +21,7 @@ describe('InputComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InputComponent, ReactiveFormsModule, FormsModule],
+      imports: [InputComponent, ReactiveFormsModule, FormsModule, LucideAngularModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(InputComponent);
@@ -107,7 +108,7 @@ describe('InputComponent', () => {
 
     it('debería incluir clases de icono correctamente', () => {
       // Arrange
-      component.icon = 'Search';
+      component.icon = Search;
       component.iconPosition = 'left';
 
       // Act
@@ -438,7 +439,7 @@ describe('InputComponent', () => {
   describe('Renderizado con @defer', () => {
     it('debería mostrar icono izquierdo cuando se configura', () => {
       // Arrange
-      component.icon = 'Search';
+      component.icon = Search;
       component.iconPosition = 'left';
       fixture.detectChanges();
 
@@ -451,7 +452,7 @@ describe('InputComponent', () => {
 
     it('debería mostrar icono derecho cuando se configura', () => {
       // Arrange
-      component.icon = 'Search';
+      component.icon = Search;
       component.iconPosition = 'right';
       fixture.detectChanges();
 
@@ -590,7 +591,7 @@ describe('InputComponent', () => {
 
     it('debería manejar iconos dinámicos', () => {
       // Arrange
-      component.icon = 'Search';
+      component.icon = Search;
       component.iconPosition = 'left';
       let classes = component.inputClasses();
       expect(classes).toContain('input-with-left-icon');

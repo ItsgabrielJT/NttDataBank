@@ -46,7 +46,7 @@ export class DatePickerComponent implements ControlValueAccessor {
   @Input() readonly = false;
   @Input() min: string | null = null;
   @Input() max: string | null = null;
-  @Input() icon: any = null;
+  @Input() icon: any = Calendar;
   @Input() size: 'sm' | 'md' | 'lg' = 'md';
   @Input() set errorMessage(value: string) {
     this._errorMessage.set(value);

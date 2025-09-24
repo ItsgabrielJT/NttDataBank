@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { DatePickerComponent } from './date-picker.component';
+import { LucideAngularModule, Calendar } from 'lucide-angular';
 
 /**
  * Pruebas unitarias para DatePickerComponent
@@ -20,7 +21,7 @@ describe('DatePickerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DatePickerComponent, ReactiveFormsModule],
+      imports: [DatePickerComponent, ReactiveFormsModule, LucideAngularModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DatePickerComponent);
@@ -366,7 +367,7 @@ describe('DatePickerComponent', () => {
     it('debería mostrar icono cuando showIcon es true', () => {
       // Arrange
       component.showIcon = true;
-      component.icon = 'Calendar';
+      component.icon = Calendar;
       fixture.detectChanges();
 
       // Act
