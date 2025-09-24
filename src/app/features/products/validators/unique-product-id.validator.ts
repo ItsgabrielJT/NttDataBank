@@ -2,11 +2,11 @@ import { AbstractControl, ValidationErrors, AsyncValidatorFn } from '@angular/fo
 import { Observable, of, map, catchError } from 'rxjs';
 export function uniqueProductIdValidator(productService: any): AsyncValidatorFn {
   return (control: AbstractControl): Observable<ValidationErrors | null> => {
-    if (!control.value || control.value.length < 3) {
+    if (!control.value || control.value.trim().length < 3) {
       return of(null);
     }
 
-    return productService.verifyProductId(control.value).pipe(
+    return productService.verifyProductId(control.value.trim()).pipe(
       map(exists => (exists ? { idExists: true } : null)),
       catchError(() => of(null))
     );
