@@ -40,20 +40,6 @@ npm install
 bun install
 ```
 
-### 3. Configurar variables de entorno
-
-Crea un archivo `.env` en la raíz del proyecto:
-
-```env
-# API Configuration
-API_BASE_URL=http://localhost:3000/api
-API_TIMEOUT=10000
-
-# Application Configuration
-APP_NAME=NttDataBank
-APP_VERSION=1.0.0
-```
-
 ## 🏃‍♂️ Ejecución en Desarrollo
 
 ### Servidor de desarrollo
@@ -184,7 +170,7 @@ src/
 
 ## 🔧 Scripts Disponibles
 
-```bash
+````bash
 # Desarrollo
 npm start              # Servidor de desarrollo
 npm run build          # Build de producción
@@ -209,7 +195,7 @@ npm run format         # Formatear código
 1. **Construir imagen**:
    ```bash
    docker build -t ntt-data-bank:latest .
-   ```
+````
 
 2. **Ejecutar contenedor**:
    ```bash
@@ -219,15 +205,17 @@ npm run format         # Formatear código
 ### Despliegue en servidor
 
 1. **Build de producción**:
+
    ```bash
    ng build --configuration production
    ```
 
 2. **Servir archivos estáticos**:
+
    ```bash
    # Con nginx
    sudo cp -r dist/ntt-data-bank/* /var/www/html/
-   
+
    # Con Apache
    sudo cp -r dist/ntt-data-bank/* /var/www/html/
    ```
