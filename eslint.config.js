@@ -43,5 +43,26 @@ export default [
       'prettier/prettier': 'error',
     },
   },
+  // ✅ Configuración específica para tests
+  {
+    files: ['**/*.spec.ts', '**/*.test.ts'],
+    languageOptions: {
+      globals: {
+        describe: 'readonly',
+        it: 'readonly',
+        test: 'readonly',
+        expect: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        beforeAll: 'readonly',
+        afterAll: 'readonly',
+        jest: 'readonly', // si usas Jest
+      },
+    },
+    rules: {
+      'no-empty-function': 'off', // permitir funciones vacías en hooks de test
+      '@typescript-eslint/no-unused-vars': 'off', // ignorar mocks sin uso
+    },
+  },
   prettierConfig,
 ];
