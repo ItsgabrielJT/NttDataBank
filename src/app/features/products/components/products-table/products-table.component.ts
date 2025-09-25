@@ -25,7 +25,6 @@ export class ProductsTableComponent {
   @ViewChild('dateTemplate') dateTemplate!: TemplateRef<any>;
 
   @Input() products: Product[] = [];
-  @Input() loading = false;
   @Output() productSelected = new EventEmitter<Product>();
   @Output() productEdit = new EventEmitter<Product>();
   @Output() productDelete = new EventEmitter<Product>();
@@ -34,10 +33,7 @@ export class ProductsTableComponent {
     return {
       columns: this.tableColumns,
       actions: this.tableActions,
-      loading: this.loading,
       emptyMessage: 'No hay productos disponibles',
-      showSkeleton: true,
-      skeletonRows: 5,
     };
   }
 

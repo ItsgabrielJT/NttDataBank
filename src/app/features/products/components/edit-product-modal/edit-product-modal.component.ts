@@ -13,7 +13,6 @@ import { ProductFormComponent } from '../product-form/product-form.component';
 export class EditProductModalComponent {
   @Input() isOpen = false;
   @Input() product: Product | null = null;
-  @Input() isUpdating = false;
   @Output() productUpdate = new EventEmitter<ProductUpdateRequest>();
   @Output() cancel = new EventEmitter<void>();
 
@@ -22,9 +21,7 @@ export class EditProductModalComponent {
   }
 
   onCancel(): void {
-    if (!this.isUpdating) {
-      this.cancel.emit();
-    }
+    this.cancel.emit();
   }
 
   onOverlayClick(): void {

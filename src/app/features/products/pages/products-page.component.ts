@@ -37,17 +37,14 @@ export class ProductsPageComponent implements OnInit {
 
   paginatedProducts$ = this.productsState.paginatedProducts$;
   filteredProducts$ = this.productsState.filteredProducts$;
-  loading$ = this.productsState.loading$;
 
   // Modal de confirmación
   showDeleteModal = false;
   productToDelete: Product | null = null;
-  isDeletingProduct = false;
 
   // Modal de edición
   showEditModal = false;
   productToEdit: Product | null = null;
-  isUpdatingProduct = false;
 
   ngOnInit(): void {
     this.productsState.loadProducts();
@@ -79,31 +76,17 @@ export class ProductsPageComponent implements OnInit {
     if (this.productToDelete) {
       const productName = this.productToDelete.name;
       const productId = this.productToDelete.id;
-      this.isDeletingProduct = true;
 
       this.productsState.deleteProduct(productId).subscribe({
         next: result => {
-          this.isDeletingProduct = false;
-
           if (result.success) {
             this.notificationService.success(
               'Producto eliminado',
               `El producto "${productName}" ha sido eliminado exitosamente.`
             );
             this.closeDeleteModal();
-          } else {
-            this.notificationService.error(
-              'Error al eliminar',
-              result.error || 'No se pudo eliminar el producto. Inténtalo de nuevo.'
-            );
           }
-        },
-        error: error => {
-          this.isDeletingProduct = false;
-          this.notificationService.error(
-            'Error al eliminar',
-            'Ocurrió un error inesperado. Inténtalo de nuevo.'
-          );
+          // Los errores se manejan automáticamente por el interceptor
         },
       });
     }
@@ -116,7 +99,6 @@ export class ProductsPageComponent implements OnInit {
   private closeDeleteModal(): void {
     this.showDeleteModal = false;
     this.productToDelete = null;
-    this.isDeletingProduct = false;
   }
 
   onProductSelected(product: Product): void {
@@ -126,31 +108,17 @@ export class ProductsPageComponent implements OnInit {
   onProductUpdate(productUpdate: ProductUpdateRequest): void {
     if (this.productToEdit) {
       const productName = this.productToEdit.name;
-      this.isUpdatingProduct = true;
 
       this.productsState.updateProduct(this.productToEdit.id, productUpdate).subscribe({
         next: result => {
-          this.isUpdatingProduct = false;
-
           if (result.success) {
             this.notificationService.success(
               'Producto actualizado',
               `El producto "${productName}" ha sido actualizado exitosamente.`
             );
             this.closeEditModal();
-          } else {
-            this.notificationService.error(
-              'Error al actualizar',
-              result.error || 'No se pudo actualizar el producto. Inténtalo de nuevo.'
-            );
           }
-        },
-        error: error => {
-          this.isUpdatingProduct = false;
-          this.notificationService.error(
-            'Error al actualizar',
-            'Ocurrió un error inesperado. Inténtalo de nuevo.'
-          );
+          // Los errores se manejan automáticamente por el interceptor
         },
       });
     }
@@ -163,6 +131,5 @@ export class ProductsPageComponent implements OnInit {
   private closeEditModal(): void {
     this.showEditModal = false;
     this.productToEdit = null;
-    this.isUpdatingProduct = false;
   }
 }

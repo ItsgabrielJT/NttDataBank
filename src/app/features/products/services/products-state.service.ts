@@ -6,7 +6,6 @@ import { Product, ProductCreateRequest, ProductUpdateRequest } from '@shared/mod
 export interface ProductsState {
   products: Product[];
   filteredProducts: Product[];
-  loading: boolean;
   searchTerm: string;
   currentPage: number;
   itemsPerPage: number;
@@ -20,7 +19,6 @@ export class ProductsStateService {
   private initialState: ProductsState = {
     products: [],
     filteredProducts: [],
-    loading: false,
     searchTerm: '',
     currentPage: 1,
     itemsPerPage: 5,
@@ -32,7 +30,6 @@ export class ProductsStateService {
 
   public products$ = this.state$.pipe(map(state => state.products));
   public filteredProducts$ = this.state$.pipe(map(state => state.filteredProducts));
-  public loading$ = this.state$.pipe(map(state => state.loading));
   public searchTerm$ = this.state$.pipe(map(state => state.searchTerm));
   public paginatedProducts$ = combineLatest([
     this.filteredProducts$,
@@ -49,20 +46,18 @@ export class ProductsStateService {
   constructor(private productService: ProductService) {}
 
   loadProducts(): void {
-    this.updateState({ loading: true, error: null });
+    this.updateState({ error: null });
 
     this.productService.getProducts().subscribe({
       next: products => {
         this.updateState({
           products,
           filteredProducts: products,
-          loading: false,
           currentPage: 1,
         });
       },
       error: error => {
         this.updateState({
-          loading: false,
           error: 'Error al cargar los productos',
         });
       },
@@ -89,64 +84,70 @@ export class ProductsStateService {
     });
   }
 
-  addProduct(product: ProductCreateRequest): void {
-    this.updateState({ loading: true, error: null });
+  addProduct(product: ProductCreateRequest): Observable<{ success: boolean; product?: Product; error?: string }> {
+    return new Observable(observer => {
+      this.updateState({ error: null });
 
-    this.productService.verifyProductId(product.id).subscribe({
-      next: idExists => {
-        if (idExists) {
-          this.updateState({
-            loading: false,
-            error: 'El ID del producto ya existe. Por favor, utiliza un ID diferente.',
-          });
-        } else {
+      this.productService.verifyProductId(product.id).subscribe({
+        next: idExists => {
+          if (idExists) {
+            const errorMessage = 'El ID del producto ya existe. Por favor, utiliza un ID diferente.';
+            this.updateState({ error: errorMessage });
+            observer.next({ success: false, error: errorMessage });
+            observer.complete();
+          } else {
+            this.productService.createProduct(product).subscribe({
+              next: newProduct => {
+                const currentState = this.stateSubject.value;
+                const updatedProducts = [...currentState.products, newProduct];
+                const filteredProducts = this.filterProducts(
+                  updatedProducts,
+                  currentState.searchTerm
+                );
+
+                this.updateState({
+                  products: updatedProducts,
+                  filteredProducts,
+                  error: null,
+                });
+
+                observer.next({ success: true, product: newProduct });
+                observer.complete();
+              },
+              error: error => {
+                const errorMessage = 'Error al crear el producto. Inténtalo de nuevo.';
+                this.updateState({ error: errorMessage });
+                observer.next({ success: false, error: errorMessage });
+                observer.complete();
+              },
+            });
+          }
+        },
+        error: error => {
           this.productService.createProduct(product).subscribe({
             next: newProduct => {
               const currentState = this.stateSubject.value;
               const updatedProducts = [...currentState.products, newProduct];
-              const filteredProducts = this.filterProducts(
-                updatedProducts,
-                currentState.searchTerm
-              );
+              const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);
 
               this.updateState({
                 products: updatedProducts,
                 filteredProducts,
-                loading: false,
                 error: null,
               });
+
+              observer.next({ success: true, product: newProduct });
+              observer.complete();
             },
-            error: error => {
-              this.updateState({
-                loading: false,
-                error: 'Error al crear el producto. Inténtalo de nuevo.',
-              });
+            error: createError => {
+              const errorMessage = 'Error al crear el producto. Verifica que el ID no esté duplicado.';
+              this.updateState({ error: errorMessage });
+              observer.next({ success: false, error: errorMessage });
+              observer.complete();
             },
           });
-        }
-      },
-      error: error => {
-        this.productService.createProduct(product).subscribe({
-          next: newProduct => {
-            const currentState = this.stateSubject.value;
-            const updatedProducts = [...currentState.products, newProduct];
-            const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);
-
-            this.updateState({
-              products: updatedProducts,
-              filteredProducts,
-              loading: false,
-              error: null,
-            });
-          },
-          error: createError => {
-            this.updateState({
-              loading: false,
-              error: 'Error al crear el producto. Verifica que el ID no esté duplicado.',
-            });
-          },
-        });
-      },
+        },
+      });
     });
   }
 
