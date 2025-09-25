@@ -38,10 +38,8 @@ describe('NotificationService', () => {
 
   describe('setContainer', () => {
     it('debería establecer el contenedor correctamente', () => {
-      
       service.setContainer(mockViewContainerRef);
 
-      
       expect((service as any).container).toBe(mockViewContainerRef);
     });
   });
@@ -52,7 +50,6 @@ describe('NotificationService', () => {
     });
 
     it('debería crear y mostrar una notificación exitosamente', () => {
-      
       const config: NotificationConfig = {
         type: 'success',
         title: 'Éxito',
@@ -62,10 +59,8 @@ describe('NotificationService', () => {
         position: 'top-right',
       };
 
-      
       const result = service.show(config);
 
-      
       expect(mockViewContainerRef.createComponent).toHaveBeenCalledWith(NotificationComponent);
       expect(mockComponentRef.instance.config).toEqual(config);
       expect(mockNotificationComponent.closed.subscribe).toHaveBeenCalled();
@@ -73,7 +68,6 @@ describe('NotificationService', () => {
     });
 
     it('debería manejar el cierre de notificación correctamente', () => {
-      
       const config: NotificationConfig = {
         type: 'info',
         title: 'Info',
@@ -88,16 +82,13 @@ describe('NotificationService', () => {
         closedCallback = callback;
       });
 
-      
       service.show(config);
       closedCallback!();
 
-      
       expect(mockComponentRef.destroy).toHaveBeenCalled();
     });
 
     it('debería retornar null cuando el contenedor no está establecido', () => {
-      
       const serviceWithoutContainer = new NotificationService();
       const config: NotificationConfig = {
         type: 'error',
@@ -108,15 +99,12 @@ describe('NotificationService', () => {
         position: 'top-right',
       };
 
-      
       const result = serviceWithoutContainer.show(config);
 
-      
       expect(result).toBeNull();
     });
 
     it('debería agregar la notificación al array de notificaciones', () => {
-      
       const config: NotificationConfig = {
         type: 'warning',
         title: 'Advertencia',
@@ -126,10 +114,8 @@ describe('NotificationService', () => {
         position: 'top-right',
       };
 
-      
       service.show(config);
 
-      
       expect((service as any).notifications).toContain(mockComponentRef);
     });
   });
@@ -140,14 +126,11 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación de éxito con configuración por defecto', () => {
-      
       const title = 'Operación exitosa';
       const message = 'El producto se ha creado correctamente';
 
-      
       const result = service.success(title, message);
 
-      
       expect(mockViewContainerRef.createComponent).toHaveBeenCalledWith(NotificationComponent);
       expect(mockComponentRef.instance.config).toEqual({
         type: 'success',
@@ -161,15 +144,12 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación de éxito con duración personalizada', () => {
-      
       const title = 'Éxito';
       const message = 'Mensaje de éxito';
       const duration = 3000;
 
-      
       service.success(title, message, duration);
 
-      
       expect(mockComponentRef.instance.config).toEqual({
         type: 'success',
         title,
@@ -187,14 +167,11 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación de error con configuración por defecto', () => {
-      
       const title = 'Error';
       const message = 'Ha ocurrido un error';
 
-      
       const result = service.error(title, message);
 
-      
       expect(mockViewContainerRef.createComponent).toHaveBeenCalledWith(NotificationComponent);
       expect(mockComponentRef.instance.config).toEqual({
         type: 'error',
@@ -208,15 +185,12 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación de error con duración personalizada', () => {
-      
       const title = 'Error crítico';
       const message = 'Error crítico del sistema';
       const duration = 10000;
 
-      
       service.error(title, message, duration);
 
-      
       expect(mockComponentRef.instance.config).toEqual({
         type: 'error',
         title,
@@ -234,14 +208,11 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación de advertencia con configuración por defecto', () => {
-      
       const title = 'Advertencia';
       const message = 'Mensaje de advertencia';
 
-      
       const result = service.warning(title, message);
 
-      
       expect(mockViewContainerRef.createComponent).toHaveBeenCalledWith(NotificationComponent);
       expect(mockComponentRef.instance.config).toEqual({
         type: 'warning',
@@ -255,15 +226,12 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación de advertencia con duración personalizada', () => {
-      
       const title = 'Advertencia importante';
       const message = 'Mensaje de advertencia importante';
       const duration = 10000;
 
-      
       service.warning(title, message, duration);
 
-      
       expect(mockComponentRef.instance.config).toEqual({
         type: 'warning',
         title,
@@ -281,14 +249,11 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación informativa con configuración por defecto', () => {
-      
       const title = 'Información';
       const message = 'Mensaje informativo';
 
-      
       const result = service.info(title, message);
 
-      
       expect(mockViewContainerRef.createComponent).toHaveBeenCalledWith(NotificationComponent);
       expect(mockComponentRef.instance.config).toEqual({
         type: 'info',
@@ -302,15 +267,12 @@ describe('NotificationService', () => {
     });
 
     it('debería crear una notificación informativa con duración personalizada', () => {
-      
       const title = 'Información importante';
       const message = 'Mensaje informativo importante';
       const duration = 8000;
 
-      
       service.info(title, message, duration);
 
-      
       expect(mockComponentRef.instance.config).toEqual({
         type: 'info',
         title,
@@ -328,7 +290,6 @@ describe('NotificationService', () => {
     });
 
     it('debería limpiar todas las notificaciones', () => {
-      
       const mockComponentRef1 = {
         destroy: jest.fn(),
         instance: { config: null, closed: { subscribe: jest.fn() } },
@@ -359,10 +320,8 @@ describe('NotificationService', () => {
         position: 'top-right',
       });
 
-      
       service.clear();
 
-      
       expect(mockComponentRef1.destroy).toHaveBeenCalled();
       expect(mockComponentRef2.destroy).toHaveBeenCalled();
       expect((service as any).notifications).toEqual([]);
@@ -380,7 +339,6 @@ describe('NotificationService', () => {
     });
 
     it('debería remover una notificación específica del array', () => {
-      
       const mockComponentRef1 = {
         destroy: jest.fn(),
         instance: { config: null, closed: { subscribe: jest.fn() } },
@@ -411,23 +369,18 @@ describe('NotificationService', () => {
         position: 'top-right',
       });
 
-      
       (service as any).removeNotification(mockComponentRef1);
 
-      
       expect(mockComponentRef1.destroy).toHaveBeenCalled();
       expect((service as any).notifications).toHaveLength(1);
       expect((service as any).notifications).toContain(mockComponentRef2);
     });
 
     it('debería manejar el caso cuando la notificación no existe en el array', () => {
-      
       const nonExistentRef = { destroy: jest.fn() } as any;
 
-      
       (service as any).removeNotification(nonExistentRef);
 
-      
       expect(nonExistentRef.destroy).toHaveBeenCalled();
       expect((service as any).notifications).toEqual([]);
     });
@@ -435,27 +388,21 @@ describe('NotificationService', () => {
 
   describe('Edge cases', () => {
     it('debería manejar múltiples notificaciones del mismo tipo', () => {
-      
       service.setContainer(mockViewContainerRef);
 
-      
       service.success('Éxito 1', 'Mensaje 1');
       service.success('Éxito 2', 'Mensaje 2');
       service.error('Error 1', 'Mensaje de error 1');
 
-      
       expect(mockViewContainerRef.createComponent).toHaveBeenCalledTimes(3);
       expect((service as any).notifications).toHaveLength(3);
     });
 
     it('debería manejar notificaciones con mensajes vacíos', () => {
-      
       service.setContainer(mockViewContainerRef);
 
-      
       service.info('Título', '');
 
-      
       expect(mockComponentRef.instance.config).toEqual({
         type: 'info',
         title: 'Título',
@@ -467,14 +414,11 @@ describe('NotificationService', () => {
     });
 
     it('debería manejar notificaciones con títulos muy largos', () => {
-      
       service.setContainer(mockViewContainerRef);
       const longTitle = 'A'.repeat(1000);
 
-      
       service.warning(longTitle, 'Mensaje');
 
-      
       expect(mockComponentRef.instance.config.title).toBe(longTitle);
     });
   });

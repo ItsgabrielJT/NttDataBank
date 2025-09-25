@@ -11,7 +11,6 @@ import {
   ProductsApiResponse,
 } from '@shared/models/product.model';
 
-
 describe('ProductService', () => {
   let service: ProductService;
   let apiService: jest.Mocked<ApiService>;
@@ -70,35 +69,27 @@ describe('ProductService', () => {
 
   describe('getProducts', () => {
     it('debería obtener todos los productos exitosamente', () => {
-      
       apiService.get.mockReturnValue(of(mockProductsApiResponse));
 
-      
       service.getProducts().subscribe(products => {
-        
         expect(products).toEqual([mockProduct]);
         expect(apiService.get).toHaveBeenCalledWith('/bp/products');
       });
     });
 
     it('debería retornar array vacío cuando no hay productos', () => {
-      
       const emptyResponse: ProductsApiResponse = { data: [] };
       apiService.get.mockReturnValue(of(emptyResponse));
 
-      
       service.getProducts().subscribe(products => {
-        
         expect(products).toEqual([]);
       });
     });
 
     it('debería manejar errores al obtener productos', () => {
-      
       const error = new Error('Network error');
       apiService.get.mockReturnValue(throwError(() => error));
 
-       
       service.getProducts().subscribe({
         next: () => fail('Debería haber fallado'),
         error: err => {
@@ -110,25 +101,20 @@ describe('ProductService', () => {
 
   describe('getProduct', () => {
     it('debería obtener un producto por ID exitosamente', () => {
-      
       const productId = '1';
       apiService.get.mockReturnValue(of(mockApiResponse));
 
-      
       service.getProduct(productId).subscribe(product => {
-        
         expect(product).toEqual(mockProduct);
         expect(apiService.get).toHaveBeenCalledWith(`/bp/products/${productId}`);
       });
     });
 
     it('debería manejar errores al obtener un producto', () => {
-      
       const productId = '999';
       const error = new Error('Product not found');
       apiService.get.mockReturnValue(throwError(() => error));
 
-       
       service.getProduct(productId).subscribe({
         next: () => fail('Debería haber fallado'),
         error: err => {
@@ -140,23 +126,18 @@ describe('ProductService', () => {
 
   describe('createProduct', () => {
     it('debería crear un producto exitosamente', () => {
-      
       apiService.post.mockReturnValue(of(mockApiResponse));
 
-      
       service.createProduct(mockProductCreateRequest).subscribe(product => {
-        
         expect(product).toEqual(mockProduct);
         expect(apiService.post).toHaveBeenCalledWith('/bp/products', mockProductCreateRequest);
       });
     });
 
     it('debería manejar errores al crear un producto', () => {
-      
       const error = new Error('Creation failed');
       apiService.post.mockReturnValue(throwError(() => error));
 
-       
       service.createProduct(mockProductCreateRequest).subscribe({
         next: () => fail('Debería haber fallado'),
         error: err => {
@@ -168,13 +149,10 @@ describe('ProductService', () => {
 
   describe('updateProduct', () => {
     it('debería actualizar un producto exitosamente', () => {
-      
       const productId = '1';
       apiService.put.mockReturnValue(of(mockApiResponse));
 
-      
       service.updateProduct(productId, mockProductUpdateRequest).subscribe(product => {
-        
         expect(product).toEqual(mockProduct);
         expect(apiService.put).toHaveBeenCalledWith(
           `/bp/products/${productId}`,
@@ -184,12 +162,10 @@ describe('ProductService', () => {
     });
 
     it('debería manejar errores al actualizar un producto', () => {
-      
       const productId = '1';
       const error = new Error('Update failed');
       apiService.put.mockReturnValue(throwError(() => error));
 
-       
       service.updateProduct(productId, mockProductUpdateRequest).subscribe({
         next: () => fail('Debería haber fallado'),
         error: err => {
@@ -201,26 +177,21 @@ describe('ProductService', () => {
 
   describe('deleteProduct', () => {
     it('debería eliminar un producto exitosamente', () => {
-      
       const productId = '1';
       const deleteResponse: ApiResponse<void> = { message: 'Deleted', data: undefined };
       apiService.delete.mockReturnValue(of(deleteResponse));
 
-      
       service.deleteProduct(productId).subscribe(result => {
-        
         expect(result).toBeUndefined();
         expect(apiService.delete).toHaveBeenCalledWith(`/bp/products/${productId}`);
       });
     });
 
     it('debería manejar errores al eliminar un producto', () => {
-      
       const productId = '1';
       const error = new Error('Delete failed');
       apiService.delete.mockReturnValue(throwError(() => error));
 
-       
       service.deleteProduct(productId).subscribe({
         next: () => fail('Debería haber fallado'),
         error: err => {
@@ -232,37 +203,29 @@ describe('ProductService', () => {
 
   describe('verifyProductId', () => {
     it('debería verificar que un ID de producto existe', () => {
-      
       const productId = '1';
       apiService.get.mockReturnValue(of(true));
 
-      
       service.verifyProductId(productId).subscribe(exists => {
-        
         expect(exists).toBe(true);
         expect(apiService.get).toHaveBeenCalledWith(`/bp/products/verification/${productId}`);
       });
     });
 
     it('debería verificar que un ID de producto no existe', () => {
-      
       const productId = '999';
       apiService.get.mockReturnValue(of(false));
 
-      
       service.verifyProductId(productId).subscribe(exists => {
-        
         expect(exists).toBe(false);
       });
     });
 
     it('debería manejar errores al verificar un ID', () => {
-      
       const productId = '1';
       const error = new Error('Verification failed');
       apiService.get.mockReturnValue(throwError(() => error));
 
-       
       service.verifyProductId(productId).subscribe({
         next: () => fail('Debería haber fallado'),
         error: err => {
@@ -274,19 +237,15 @@ describe('ProductService', () => {
 
   describe('Edge cases', () => {
     it('debería manejar respuestas con datos nulos', () => {
-      
       const nullResponse: ProductsApiResponse = { data: null as any };
       apiService.get.mockReturnValue(of(nullResponse));
 
-      
       service.getProducts().subscribe(products => {
-        
         expect(products).toEqual([]);
       });
     });
 
     it('debería convertir respuestas booleanas correctamente', () => {
-      
       const truthyValues = [1, 'true', {}, []];
       const falsyValues = [0, '', null, undefined, false];
 

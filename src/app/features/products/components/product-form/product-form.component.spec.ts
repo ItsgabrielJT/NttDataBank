@@ -15,7 +15,6 @@ jest.mock('@features/products/validators/product-revision-date.validator');
 jest.mock('@shared/validators/common/future-date.validator');
 jest.mock('@shared/validators/common/url.validator');
 
-
 describe('ProductFormComponent', () => {
   let component: ProductFormComponent;
   let fixture: ComponentFixture<ProductFormComponent>;
@@ -82,7 +81,6 @@ describe('ProductFormComponent', () => {
     });
 
     it('debería inicializar el formulario con valores por defecto', () => {
-      
       expect(component.productForm).toBeDefined();
       expect(component.productForm.get('id')?.value).toBe('');
       expect(component.productForm.get('name')?.value).toBe('');
@@ -93,7 +91,6 @@ describe('ProductFormComponent', () => {
     });
 
     it('debería tener el estado inicial correcto', () => {
-      
       expect(component.product).toBeNull();
       expect(component.isEditMode).toBe(false);
       expect(component.isSubmitting).toBe(false);
@@ -102,14 +99,11 @@ describe('ProductFormComponent', () => {
 
   describe('ngOnChanges', () => {
     it('debería cargar datos del producto en modo edición', () => {
-      
       component.product = mockProduct;
       component.isEditMode = true;
 
-      
       component.ngOnChanges();
 
-      
       expect(component.productForm.get('id')?.value).toBe(mockProduct.id);
       expect(component.productForm.get('name')?.value).toBe(mockProduct.name);
       expect(component.productForm.get('description')?.value).toBe(mockProduct.description);
@@ -120,27 +114,21 @@ describe('ProductFormComponent', () => {
     });
 
     it('debería habilitar el campo ID en modo creación', () => {
-      
       component.product = mockProduct;
       component.isEditMode = false;
 
-      
       component.ngOnChanges();
 
-      
       expect(component.productForm.get('id')?.enabled).toBe(true);
     });
 
     it('debería resetear el formulario cuando no hay producto', () => {
-      
       component.product = null;
       const resetSpy = jest.spyOn(component.productForm, 'reset');
       const patchValueSpy = jest.spyOn(component.productForm, 'patchValue');
 
-      
       component.ngOnChanges();
 
-      
       expect(resetSpy).toHaveBeenCalled();
       expect(patchValueSpy).toHaveBeenCalledWith({
         date_release: expect.any(String),
@@ -151,21 +139,17 @@ describe('ProductFormComponent', () => {
 
   describe('onSubmit', () => {
     it('debería emitir evento de envío cuando el formulario es válido', () => {
-      
       const emitSpy = jest.spyOn(component.productSubmit, 'emit');
       component.productForm.patchValue(mockProductCreateRequest);
       component.productForm.markAllAsTouched();
 
-      
       component.onSubmit();
 
-      
       expect(component.isSubmitting).toBe(true);
       expect(emitSpy).toHaveBeenCalledWith(mockProductCreateRequest);
     });
 
     it('debería emitir datos de actualización en modo edición', () => {
-      
       component.product = mockProduct;
       component.isEditMode = true;
       const emitSpy = jest.spyOn(component.productSubmit, 'emit');
@@ -175,10 +159,8 @@ describe('ProductFormComponent', () => {
       });
       component.productForm.markAllAsTouched();
 
-      
       component.onSubmit();
 
-      
       expect(emitSpy).toHaveBeenCalledWith({
         name: 'Updated Name',
         description: mockProduct.description,
@@ -189,210 +171,163 @@ describe('ProductFormComponent', () => {
     });
 
     it('no debería enviar cuando el formulario es inválido', () => {
-      
       const emitSpy = jest.spyOn(component.productSubmit, 'emit');
       component.productForm.patchValue({
         id: '', // Inválido - requerido
         name: 'Test', // Inválido - muy corto
       });
 
-      
       component.onSubmit();
 
-      
       expect(emitSpy).not.toHaveBeenCalled();
       expect(component.isSubmitting).toBe(false);
     });
 
     it('no debería enviar cuando ya está enviando', () => {
-      
       component.isSubmitting = true;
       const emitSpy = jest.spyOn(component.productSubmit, 'emit');
 
-      
       component.onSubmit();
 
-      
       expect(emitSpy).not.toHaveBeenCalled();
     });
   });
 
   describe('resetSubmittingState', () => {
     it('debería resetear el estado de envío', () => {
-      
       component.isSubmitting = true;
 
-      
       component.resetSubmittingState();
 
-      
       expect(component.isSubmitting).toBe(false);
     });
   });
 
   describe('onCancel', () => {
     it('debería emitir evento de cancelación en modo edición', () => {
-      
       component.isEditMode = true;
       const emitSpy = jest.spyOn(component.cancel, 'emit');
 
-      
       component.onCancel();
 
-      
       expect(emitSpy).toHaveBeenCalled();
     });
 
     it('debería navegar a productos en modo creación', () => {
-      
       component.isEditMode = false;
 
-      
       component.onCancel();
 
-      
       expect(mockRouter.navigate).toHaveBeenCalledWith(['/products']);
     });
   });
 
   describe('getFieldError', () => {
     it('debería retornar mensaje de error para campo requerido', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('');
       field?.markAsTouched();
 
-      
       const error = component.getFieldError('name');
 
-      
       expect(error).toBe('Nombre es requerido');
     });
 
     it('debería retornar mensaje de error para longitud mínima', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('Test');
       field?.markAsTouched();
 
-      
       const error = component.getFieldError('name');
 
-      
       expect(error).toBe('Nombre debe tener al menos 5 caracteres');
     });
 
     it('debería retornar mensaje de error para longitud máxima', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('A'.repeat(101));
       field?.markAsTouched();
 
-      
       const error = component.getFieldError('name');
 
-      
       expect(error).toBe('Nombre no puede tener más de 100 caracteres');
     });
 
     it('debería retornar string vacío cuando no hay errores', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('Valid Name');
       field?.markAsTouched();
 
-      
       const error = component.getFieldError('name');
 
-      
       expect(error).toBe('');
     });
 
     it('debería retornar string vacío cuando el campo no ha sido tocado', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('');
 
-      
       const error = component.getFieldError('name');
 
-      
       expect(error).toBe('');
     });
   });
 
   describe('isFieldInvalid', () => {
     it('debería retornar true para campo inválido y tocado', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('');
       field?.markAsTouched();
 
-      
       const isInvalid = component.isFieldInvalid('name');
 
-      
       expect(isInvalid).toBe(true);
     });
 
     it('debería retornar false para campo válido', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('Valid Name');
       field?.markAsTouched();
 
-      
       const isInvalid = component.isFieldInvalid('name');
 
-      
       expect(isInvalid).toBe(false);
     });
 
     it('debería retornar false para campo no tocado', () => {
-      
       const field = component.productForm.get('name');
       field?.setValue('');
 
-      
       const isInvalid = component.isFieldInvalid('name');
 
-      
       expect(isInvalid).toBe(false);
     });
   });
 
   describe('onFieldChange', () => {
     it('debería actualizar la validez del campo', () => {
-      
       const field = component.productForm.get('name');
       const updateValueAndValiditySpy = jest.spyOn(field!, 'updateValueAndValidity');
 
-      
       component.onFieldChange('name');
 
-      
       expect(updateValueAndValiditySpy).toHaveBeenCalled();
     });
 
     it('debería actualizar la validez de date_revision cuando cambia date_release', () => {
-      
       const revisionField = component.productForm.get('date_revision');
       const updateValueAndValiditySpy = jest.spyOn(revisionField!, 'updateValueAndValidity');
 
-      
       component.onFieldChange('date_release');
 
-      
       expect(updateValueAndValiditySpy).toHaveBeenCalled();
     });
   });
 
   describe('getTodayDate', () => {
     it('debería retornar la fecha actual en formato ISO', () => {
-      
       const today = component.getTodayDate();
 
-      
       expect(today).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(new Date(today)).toBeInstanceOf(Date);
     });
@@ -400,25 +335,19 @@ describe('ProductFormComponent', () => {
 
   describe('getMinRevisionDate', () => {
     it('debería retornar fecha de revisión mínima basada en fecha de lanzamiento', () => {
-      
       const releaseDate = '2024-01-15';
       component.productForm.patchValue({ date_release: releaseDate });
 
-      
       const minRevisionDate = component.getMinRevisionDate();
 
-      
       expect(minRevisionDate).toBe('2025-01-15');
     });
 
     it('debería retornar fecha por defecto cuando no hay fecha de lanzamiento', () => {
-      
       component.productForm.patchValue({ date_release: '' });
 
-      
       const minRevisionDate = component.getMinRevisionDate();
 
-      
       expect(minRevisionDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       const date = new Date(minRevisionDate);
       const nextYear = new Date();
@@ -429,54 +358,42 @@ describe('ProductFormComponent', () => {
 
   describe('Validaciones del formulario', () => {
     it('debería validar ID con longitud mínima y máxima', () => {
-      
       const idField = component.productForm.get('id');
 
-       
       idField?.setValue('AB');
       expect(idField?.hasError('minlength')).toBe(true);
 
-       
       idField?.setValue('A'.repeat(11));
       expect(idField?.hasError('maxlength')).toBe(true);
 
-       
       idField?.setValue('ABC123');
       expect(idField?.hasError('minlength')).toBe(false);
       expect(idField?.hasError('maxlength')).toBe(false);
     });
 
     it('debería validar nombre con longitud mínima y máxima', () => {
-      
       const nameField = component.productForm.get('name');
 
-       
       nameField?.setValue('Test');
       expect(nameField?.hasError('minlength')).toBe(true);
 
-       
       nameField?.setValue('A'.repeat(101));
       expect(nameField?.hasError('maxlength')).toBe(true);
 
-       
       nameField?.setValue('Valid Product Name');
       expect(nameField?.hasError('minlength')).toBe(false);
       expect(nameField?.hasError('maxlength')).toBe(false);
     });
 
     it('debería validar descripción con longitud mínima y máxima', () => {
-      
       const descField = component.productForm.get('description');
 
-       
       descField?.setValue('Short');
       expect(descField?.hasError('minlength')).toBe(true);
 
-       
       descField?.setValue('A'.repeat(201));
       expect(descField?.hasError('maxlength')).toBe(true);
 
-       
       descField?.setValue('Valid product description');
       expect(descField?.hasError('minlength')).toBe(false);
       expect(descField?.hasError('maxlength')).toBe(false);
@@ -485,28 +402,22 @@ describe('ProductFormComponent', () => {
 
   describe('Eventos de fecha', () => {
     it('debería actualizar fecha de revisión cuando cambia fecha de lanzamiento', () => {
-      
       const releaseDate = '2024-06-15';
       const revisionField = component.productForm.get('date_revision');
 
-      
       component.productForm.patchValue({ date_release: releaseDate });
 
-      
       expect(revisionField?.value).toBe('2025-06-15');
     });
 
     it('debería actualizar validez de fecha de revisión cuando cambia fecha de lanzamiento', () => {
-      
       const updateValueAndValiditySpy = jest.spyOn(
         component.productForm.get('date_revision')!,
         'updateValueAndValidity'
       );
 
-      
       component.productForm.patchValue({ date_release: '2024-06-15' });
 
-      
       expect(updateValueAndValiditySpy).toHaveBeenCalled();
     });
   });
