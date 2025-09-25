@@ -59,7 +59,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         method: req.method,
         status: error.status,
         message: errorMessage,
-        error: error.error
+        error: error.error,
       });
 
       // Re-lanzar el error para que los componentes puedan manejarlo si es necesario

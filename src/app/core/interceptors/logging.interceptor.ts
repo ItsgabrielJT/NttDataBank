@@ -16,25 +16,25 @@ export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
       method: req.method,
       url: req.url,
       headers: req.headers,
-      body: req.body
+      body: req.body,
     });
   }
 
   return next(req).pipe(
     tap({
-      next: (event) => {
+      next: event => {
         if (!environment.production && event instanceof HttpResponse) {
           const duration = Date.now() - startTime;
           console.log('Response:', {
             status: event.status,
             statusText: event.statusText,
             duration: `${duration}ms`,
-            body: event.body
+            body: event.body,
           });
           console.groupEnd();
         }
       },
-      error: (error) => {
+      error: error => {
         if (!environment.production) {
           const duration = Date.now() - startTime;
           if (error instanceof HttpErrorResponse) {
@@ -42,17 +42,17 @@ export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
               status: error.status,
               statusText: error.statusText,
               duration: `${duration}ms`,
-              error: error.error
+              error: error.error,
             });
           } else {
             console.error('Error:', {
               duration: `${duration}ms`,
-              error: error
+              error: error,
             });
           }
           console.groupEnd();
         }
-      }
+      },
     })
   );
 };

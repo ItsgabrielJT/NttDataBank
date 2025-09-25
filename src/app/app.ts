@@ -6,7 +6,12 @@ import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/load
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LucideAngularModule, NotificationContainerComponent, LoadingSpinnerComponent],
+  imports: [
+    RouterOutlet,
+    LucideAngularModule,
+    NotificationContainerComponent,
+    LoadingSpinnerComponent,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

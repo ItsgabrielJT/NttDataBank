@@ -5,7 +5,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
  * Servicio para manejar el estado de carga global de la aplicación
  */
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LoadingService {
   private loadingSubject = new BehaviorSubject<boolean>(false);
