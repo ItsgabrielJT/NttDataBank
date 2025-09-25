@@ -43,8 +43,7 @@ describe('LoggingInterceptor', () => {
     TestBed.runInInjectionContext(() => {
       loggingInterceptor(mockRequest, mockHandler).subscribe({
         next: () => {
-          // El logging se ejecuta antes del next, así que verificamos que se llamó
-          expect(console.group).toHaveBeenCalledWith('🚀 HTTP GET /test');
+          expect(console.group).toHaveBeenCalledWith('HTTP GET /test');
           expect(console.log).toHaveBeenCalledWith('Request:', {
             method: 'GET',
             url: '/test',
@@ -160,8 +159,7 @@ describe('LoggingInterceptor', () => {
     TestBed.runInInjectionContext(() => {
       loggingInterceptor(postRequest, mockHandler).subscribe({
         next: () => {
-          // El logging se ejecuta antes del next, así que verificamos que se llamó
-          expect(console.group).toHaveBeenCalledWith('🚀 HTTP POST /test');
+          expect(console.group).toHaveBeenCalledWith('HTTP POST /test');
           expect(console.log).toHaveBeenCalledWith(
             'Request:',
             expect.objectContaining({
