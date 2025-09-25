@@ -3,13 +3,13 @@ import { tap } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 
 /**
- * Interceptor de logging
- * Registra todas las peticiones HTTP para debugging (solo en desarrollo)
+ * Interceptor logging
+ * Registers all HTTP requests for debugging (only in development)
  */
 export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
   const startTime = Date.now();
 
-  // Solo loggear en desarrollo
+  // Only log in development
   if (!environment.production) {
     console.group(`🚀 HTTP ${req.method} ${req.url}`);
     console.log('Request:', {
@@ -47,7 +47,7 @@ export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
           } else {
             console.error('Error:', {
               duration: `${duration}ms`,
-              error: error,
+              error,
             });
           }
           console.groupEnd();

@@ -1,21 +1,21 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { LoadingService } from '@app/shared/services/loading.service';
 import { finalize } from 'rxjs';
-import { LoadingService } from '@shared/services/loading.service';
 
 /**
- * Interceptor de loading
- * Muestra/oculta automáticamente el indicador de carga durante las peticiones HTTP
+ * Interceptor  loading
+ * Shows/hides the loading indicator automatically during HTTP requests
  */
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   const loadingService = inject(LoadingService);
 
-  // Mostrar loading al iniciar la petición
+  // Show loading when the request starts
   loadingService.show();
 
   return next(req).pipe(
     finalize(() => {
-      // Ocultar loading cuando la petición termine (exitosa o con error)
+      // Hide loading when the request ends (successful or with error)
       loadingService.hide();
     })
   );
