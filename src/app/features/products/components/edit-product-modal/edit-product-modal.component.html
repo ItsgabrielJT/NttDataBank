@@ -9,12 +9,7 @@
     <div class="modal-container" (click)="$event.stopPropagation()" tabindex="-1">
       <div class="modal-header">
         <h2 id="modal-title">Editar Producto: {{ product?.name }}</h2>
-        <button
-          type="button"
-          class="close-button"
-          (click)="onCancel()"
-          aria-label="Cerrar modal"
-        >
+        <button type="button" class="close-button" (click)="onCancel()" aria-label="Cerrar modal">
           ✕
         </button>
       </div>

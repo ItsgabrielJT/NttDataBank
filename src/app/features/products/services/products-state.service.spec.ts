@@ -4,7 +4,6 @@ import { ProductsStateService, ProductsState } from './products-state.service';
 import { ProductService } from './product.service';
 import { Product, ProductCreateRequest, ProductUpdateRequest } from '@shared/models/product.model';
 
-
 describe('ProductsStateService', () => {
   let service: ProductsStateService;
   let productService: jest.Mocked<ProductService>;
@@ -83,7 +82,6 @@ describe('ProductsStateService', () => {
     });
 
     it('debería exponer observables individuales correctamente', () => {
-      
       service.products$.subscribe(products => {
         expect(products).toEqual([]);
       });
@@ -92,7 +90,6 @@ describe('ProductsStateService', () => {
         expect(filteredProducts).toEqual([]);
       });
 
-
       service.searchTerm$.subscribe(searchTerm => {
         expect(searchTerm).toBe('');
       });
@@ -100,47 +97,40 @@ describe('ProductsStateService', () => {
   });
 
   describe('loadProducts', () => {
-  it('debería cargar productos exitosamente', () => {
-    productService.getProducts.mockReturnValue(of(mockProducts));
+    it('debería cargar productos exitosamente', () => {
+      productService.getProducts.mockReturnValue(of(mockProducts));
 
-    service.loadProducts();
+      service.loadProducts();
 
-    service.state$.subscribe(state => {
-      expect(state.products).toEqual(mockProducts);
-      expect(state.filteredProducts).toEqual(mockProducts);
-      expect(state.currentPage).toBe(1);
-      expect(state.error).toBeNull();
+      service.state$.subscribe(state => {
+        expect(state.products).toEqual(mockProducts);
+        expect(state.filteredProducts).toEqual(mockProducts);
+        expect(state.currentPage).toBe(1);
+        expect(state.error).toBeNull();
+      });
     });
-  });
 
     it('debería manejar errores al cargar productos', () => {
-      
       const error = new Error('Network error');
       productService.getProducts.mockReturnValue(throwError(() => error));
 
-      
       service.loadProducts();
 
-      
       service.state$.subscribe(state => {
         expect(state.error).toBe('Error al cargar los productos');
       });
     });
-
   });
 
   describe('setSearchTerm', () => {
     beforeEach(() => {
-      
       productService.getProducts.mockReturnValue(of(mockProducts));
       service.loadProducts();
     });
 
     it('debería filtrar productos por nombre', () => {
-      
       service.setSearchTerm('Producto A');
 
-      
       service.filteredProducts$.subscribe(filteredProducts => {
         expect(filteredProducts).toHaveLength(1);
         expect(filteredProducts[0].name).toBe('Producto A');
@@ -148,10 +138,8 @@ describe('ProductsStateService', () => {
     });
 
     it('debería filtrar productos por descripción', () => {
-      
       service.setSearchTerm('Otra descripción');
 
-      
       service.filteredProducts$.subscribe(filteredProducts => {
         expect(filteredProducts).toHaveLength(1);
         expect(filteredProducts[0].description).toBe('Otra descripción');
@@ -159,10 +147,8 @@ describe('ProductsStateService', () => {
     });
 
     it('debería ser case insensitive', () => {
-      
       service.setSearchTerm('producto a');
 
-      
       service.filteredProducts$.subscribe(filteredProducts => {
         expect(filteredProducts).toHaveLength(1);
         expect(filteredProducts[0].name).toBe('Producto A');
@@ -170,10 +156,8 @@ describe('ProductsStateService', () => {
     });
 
     it('debería resetear la página actual al buscar', () => {
-      
       service.setCurrentPage(3);
 
-      
       service.setSearchTerm('Producto');
 
       service.state$.subscribe(state => {
@@ -182,20 +166,16 @@ describe('ProductsStateService', () => {
     });
 
     it('debería mostrar todos los productos con término vacío', () => {
-      
       service.setSearchTerm('');
 
-      
       service.filteredProducts$.subscribe(filteredProducts => {
         expect(filteredProducts).toEqual(mockProducts);
       });
     });
 
     it('debería mostrar todos los productos con espacios en blanco', () => {
-      
       service.setSearchTerm('   ');
 
-      
       service.filteredProducts$.subscribe(filteredProducts => {
         expect(filteredProducts).toEqual(mockProducts);
       });
@@ -209,20 +189,16 @@ describe('ProductsStateService', () => {
     });
 
     it('debería cambiar la página actual', () => {
-      
       service.setCurrentPage(2);
 
-      
       service.state$.subscribe(state => {
         expect(state.currentPage).toBe(2);
       });
     });
 
     it('debería cambiar elementos por página', () => {
-      
       service.setItemsPerPage(10);
 
-      
       service.state$.subscribe(state => {
         expect(state.itemsPerPage).toBe(10);
         expect(state.currentPage).toBe(1); // Return to page 1
@@ -342,12 +318,9 @@ describe('ProductsStateService', () => {
     });
 
     it('debería eliminar un producto exitosamente', () => {
-      
       productService.deleteProduct.mockReturnValue(of(undefined));
 
-      
       service.deleteProduct('1').subscribe(result => {
-        
         expect(result.success).toBe(true);
         expect(result.productId).toBe('1');
       });
@@ -360,13 +333,10 @@ describe('ProductsStateService', () => {
     });
 
     it('debería manejar errores al eliminar producto', () => {
-      
       const error = new Error('Delete failed');
       productService.deleteProduct.mockReturnValue(throwError(() => error));
 
-      
       service.deleteProduct('1').subscribe(result => {
-        
         expect(result.success).toBe(false);
         expect(result.error).toBe('Delete failed');
       });
@@ -375,13 +345,10 @@ describe('ProductsStateService', () => {
 
   describe('Edge cases', () => {
     it('debería manejar productos vacíos correctamente', () => {
-      
       productService.getProducts.mockReturnValue(of([]));
 
-      
       service.loadProducts();
 
-      
       service.state$.subscribe(state => {
         expect(state.products).toEqual([]);
         expect(state.filteredProducts).toEqual([]);
@@ -389,21 +356,17 @@ describe('ProductsStateService', () => {
     });
 
     it('debería manejar búsquedas sin resultados', () => {
-      
       productService.getProducts.mockReturnValue(of(mockProducts));
       service.loadProducts();
 
-      
       service.setSearchTerm('Producto Inexistente');
 
-      
       service.filteredProducts$.subscribe(filteredProducts => {
         expect(filteredProducts).toEqual([]);
       });
     });
 
     it('debería mantener el estado de búsqueda al actualizar productos', () => {
-      
       productService.getProducts.mockReturnValue(of(mockProducts));
       service.loadProducts();
       service.setSearchTerm('Producto A');
@@ -411,10 +374,8 @@ describe('ProductsStateService', () => {
       const updatedProduct: Product = { ...mockProducts[0], name: 'Producto A Actualizado' };
       productService.updateProduct.mockReturnValue(of(updatedProduct));
 
-      
       service.updateProduct('1', { name: 'Producto A Actualizado' } as ProductUpdateRequest);
 
-      
       service.state$.subscribe(state => {
         expect(state.searchTerm).toBe('Producto A');
         expect(state.filteredProducts).toHaveLength(1);

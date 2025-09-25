@@ -84,14 +84,17 @@ export class ProductsStateService {
     });
   }
 
-  addProduct(product: ProductCreateRequest): Observable<{ success: boolean; product?: Product; error?: string }> {
+  addProduct(
+    product: ProductCreateRequest
+  ): Observable<{ success: boolean; product?: Product; error?: string }> {
     return new Observable(observer => {
       this.updateState({ error: null });
 
       this.productService.verifyProductId(product.id).subscribe({
         next: idExists => {
           if (idExists) {
-            const errorMessage = 'El ID del producto ya existe. Por favor, utiliza un ID diferente.';
+            const errorMessage =
+              'El ID del producto ya existe. Por favor, utiliza un ID diferente.';
             this.updateState({ error: errorMessage });
             observer.next({ success: false, error: errorMessage });
             observer.complete();
@@ -128,7 +131,10 @@ export class ProductsStateService {
             next: newProduct => {
               const currentState = this.stateSubject.value;
               const updatedProducts = [...currentState.products, newProduct];
-              const filteredProducts = this.filterProducts(updatedProducts, currentState.searchTerm);
+              const filteredProducts = this.filterProducts(
+                updatedProducts,
+                currentState.searchTerm
+              );
 
               this.updateState({
                 products: updatedProducts,
@@ -140,7 +146,8 @@ export class ProductsStateService {
               observer.complete();
             },
             error: createError => {
-              const errorMessage = 'Error al crear el producto. Verifica que el ID no esté duplicado.';
+              const errorMessage =
+                'Error al crear el producto. Verifica que el ID no esté duplicado.';
               this.updateState({ error: errorMessage });
               observer.next({ success: false, error: errorMessage });
               observer.complete();

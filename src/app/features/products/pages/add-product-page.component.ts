@@ -44,27 +44,32 @@ export class AddProductPageComponent implements OnDestroy {
         this.stateSubscription.unsubscribe();
       }
 
-      this.stateSubscription = this.productsState.addProduct(product as ProductCreateRequest).subscribe({
-        next: result => {
-          if (result.success) {
-            this.notificationService.success(
-              'Producto creado',
-              `El producto "${product.name}" ha sido creado exitosamente.`
-            );
-            this.router.navigate(['/products']);
-          } else {
-            this.notificationService.warning(
-              'ID Duplicado',
-              result.error || 'El ID del producto ya existe. Por favor, utiliza un ID diferente.'
+      this.stateSubscription = this.productsState
+        .addProduct(product as ProductCreateRequest)
+        .subscribe({
+          next: result => {
+            if (result.success) {
+              this.notificationService.success(
+                'Producto creado',
+                `El producto "${product.name}" ha sido creado exitosamente.`
+              );
+              this.router.navigate(['/products']);
+            } else {
+              this.notificationService.warning(
+                'ID Duplicado',
+                result.error || 'El ID del producto ya existe. Por favor, utiliza un ID diferente.'
+              );
+              this.productForm.resetSubmittingState();
+            }
+          },
+          error: error => {
+            this.notificationService.error(
+              'Error al crear producto',
+              'Ocurrió un error inesperado. Inténtalo de nuevo.'
             );
             this.productForm.resetSubmittingState();
-          }
-        },
-        error: error => {
-          this.notificationService.error('Error al crear producto', 'Ocurrió un error inesperado. Inténtalo de nuevo.');
-          this.productForm.resetSubmittingState();
-        }
-      });
+          },
+        });
     }
   }
 }
