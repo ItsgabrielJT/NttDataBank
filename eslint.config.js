@@ -57,6 +57,7 @@ export default [
         beforeAll: 'readonly',
         afterAll: 'readonly',
         jest: 'readonly', // si usas Jest
+        jasmine: 'readonly',
       },
     },
     rules: {
