@@ -5,7 +5,6 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { LucideAngularModule, Info, Calendar, X, Save } from 'lucide-angular';
 import { Product, ProductCreateRequest, ProductUpdateRequest } from '@shared/models/product.model';
 import { ProductService } from '@features/products/services/product.service';
-import { uniqueProductIdValidator } from '@features/products/validators/unique-product-id.validator';
 import { productRevisionDateValidator } from '@features/products/validators/product-revision-date.validator';
 import { futureDateValidator } from '@shared/validators/common/future-date.validator';
 import { urlValidator } from '@shared/validators/common/url.validator';

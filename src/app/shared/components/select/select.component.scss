@@ -22,7 +22,6 @@
   }
 }
 
-// Tamaños
 .select-sm {
   min-height: 32px;
 }
@@ -85,7 +84,6 @@
   }
 }
 
-// Estados
 .select-error {
   @extend .error-field;
   border-color: #dc2626 !important;
@@ -113,7 +111,6 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-// Dropdown
 .select-dropdown {
   @extend .dropdown-base;
 }
@@ -171,7 +168,6 @@
   font-weight: 400;
 }
 
-// Mensajes
 .select-help {
   @extend .help-message;
 }
@@ -186,5 +182,3 @@
     color: #dc2626 !important;
   }
 }
-
-// Los estilos responsivos están incluidos en errors.scss

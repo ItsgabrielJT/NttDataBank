@@ -24,7 +24,6 @@ export class NotificationService {
     const componentRef = this.container.createComponent(NotificationComponent);
     componentRef.instance.config = config;
 
-    // Manejar el cierre de la notificación
     componentRef.instance.closed.subscribe(() => {
       this.removeNotification(componentRef);
     });
@@ -49,7 +48,7 @@ export class NotificationService {
       type: 'error',
       title,
       message,
-      duration, // Los errores no se cierran automáticamente
+      duration, // error close automatically
       showCloseButton: true,
       position: 'top-right',
     });

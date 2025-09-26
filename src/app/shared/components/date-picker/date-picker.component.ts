@@ -28,7 +28,6 @@ import { LucideAngularModule, Calendar } from 'lucide-angular';
 export class DatePickerComponent implements ControlValueAccessor {
   readonly Calendar = Calendar;
 
-  // Signals para mejor rendimiento
   private _value = signal('');
   private _isFocused = signal(false);
   private _errorMessage = signal('');
@@ -62,7 +61,6 @@ export class DatePickerComponent implements ControlValueAccessor {
   @Output() focus = new EventEmitter<FocusEvent>();
   @Output() blur = new EventEmitter<FocusEvent>();
 
-  // Getters computados para mejor rendimiento
   get value(): string {
     return this._value();
   }
@@ -71,7 +69,6 @@ export class DatePickerComponent implements ControlValueAccessor {
     return this._isFocused();
   }
 
-  // Computed signals para optimización
   readonly hasError = computed(() => !!this._errorMessage());
   readonly inputClasses = computed(() => {
     const classes = ['date-field', `date-${this.size}`];
@@ -129,7 +126,6 @@ export class DatePickerComponent implements ControlValueAccessor {
     }
   }
 
-  // Getters optimizados
   get inputType(): string {
     return this.format;
   }

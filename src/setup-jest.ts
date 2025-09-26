@@ -7,10 +7,8 @@ import {
   platformBrowserDynamicTesting,
 } from '@angular/platform-browser-dynamic/testing';
 
-// Configurar el entorno de testing de Angular
 TestBed.initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting());
 
-// Configuración global para las pruebas
 Object.defineProperty(window, 'CSS', { value: null });
 Object.defineProperty(window, 'getComputedStyle', {
   value: () => {
@@ -34,7 +32,7 @@ Object.defineProperty(document.body.style, 'transform', {
   },
 });
 
-// Mock para localStorage
+// Mock for localStorage
 const localStorageMock = {
   getItem: jest.fn(),
   setItem: jest.fn(),
@@ -45,7 +43,7 @@ const localStorageMock = {
 } as Storage;
 global.localStorage = localStorageMock;
 
-// Mock para sessionStorage
+// Mock for sessionStorage
 const sessionStorageMock = {
   getItem: jest.fn(),
   setItem: jest.fn(),
@@ -56,28 +54,28 @@ const sessionStorageMock = {
 } as Storage;
 global.sessionStorage = sessionStorageMock;
 
-// Mock para IntersectionObserver
+// Mock for IntersectionObserver
 global.IntersectionObserver = jest.fn().mockImplementation(() => ({
   observe: jest.fn(),
   unobserve: jest.fn(),
   disconnect: jest.fn(),
 })) as any;
 
-// Mock para ResizeObserver
+// Mock for ResizeObserver
 global.ResizeObserver = jest.fn().mockImplementation(() => ({
   observe: jest.fn(),
   unobserve: jest.fn(),
   disconnect: jest.fn(),
 })) as any;
 
-// Mock para MutationObserver
+// Mock for MutationObserver
 global.MutationObserver = jest.fn().mockImplementation(() => ({
   observe: jest.fn(),
   disconnect: jest.fn(),
   takeRecords: jest.fn(),
 })) as any;
 
-// Mock para matchMedia
+// Mock for matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: jest.fn().mockImplementation(query => ({
@@ -92,7 +90,7 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
-// Mock para getComputedStyle
+// Mock for getComputedStyle
 Object.defineProperty(window, 'getComputedStyle', {
   value: () => ({
     getPropertyValue: () => '',

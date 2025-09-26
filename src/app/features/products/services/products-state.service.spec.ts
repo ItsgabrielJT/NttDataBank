@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
-import { ProductsStateService, ProductsState } from './products-state.service';
+import { ProductsStateService } from './products-state.service';
 import { ProductService } from './product.service';
 import { Product, ProductCreateRequest, ProductUpdateRequest } from '@shared/models/product.model';
 

@@ -12,6 +12,7 @@ describe('AlertComponent', () => {
 
     fixture = TestBed.createComponent(AlertComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
   });
 
   it('should create', () => {
@@ -19,129 +20,156 @@ describe('AlertComponent', () => {
   });
 
   it('should have default values', () => {
-    expect(component.type).toBe('info');
-    expect(component.title).toBe('');
-    expect(component.message).toBe('');
-    expect(component.dismissible).toBe(false);
-    expect(component.showIcon).toBe(true);
-    expect(component.isVisible).toBe(true);
+    expect(component.type()).toBe('info');
+    expect(component.title()).toBe('');
+    expect(component.message()).toBe('');
+    expect(component.dismissible()).toBe(false);
+    expect(component.showIcon()).toBe(true);
+    expect(component.isVisible()).toBe(true);
   });
 
-  describe('icon getter', () => {
+  describe('icon computed signal', () => {
     it('should return CheckCircle for success type', () => {
-      component.type = 'success';
-      expect(component.icon).toBe(component.CheckCircle);
+      fixture.componentRef.setInput('type', 'success');
+      expect(component.icon()).toBe(component.CheckCircle);
     });
 
     it('should return AlertCircle for error type', () => {
-      component.type = 'error';
-      expect(component.icon).toBe(component.AlertCircle);
+      fixture.componentRef.setInput('type', 'error');
+      expect(component.icon()).toBe(component.AlertCircle);
     });
 
     it('should return AlertTriangle for warning type', () => {
-      component.type = 'warning';
-      expect(component.icon).toBe(component.AlertTriangle);
+      fixture.componentRef.setInput('type', 'warning');
+      expect(component.icon()).toBe(component.AlertTriangle);
     });
 
     it('should return Info for info type', () => {
-      component.type = 'info';
-      expect(component.icon).toBe(component.Info);
+      fixture.componentRef.setInput('type', 'info');
+      expect(component.icon()).toBe(component.Info);
     });
 
     it('should return Info for default case', () => {
-      component.type = 'info' as AlertType;
-      expect(component.icon).toBe(component.Info);
+      fixture.componentRef.setInput('type', 'info' as AlertType);
+      expect(component.icon()).toBe(component.Info);
     });
   });
 
-  describe('alertClasses getter', () => {
+  describe('alertClasses computed signal', () => {
     it('should return basic alert classes', () => {
-      const classes = component.alertClasses;
+      const classes = component.alertClasses();
       expect(classes).toContain('alert');
       expect(classes).toContain('alert-info');
     });
 
     it('should include type-specific class', () => {
-      component.type = 'success';
-      const classes = component.alertClasses;
+      fixture.componentRef.setInput('type', 'success');
+      const classes = component.alertClasses();
       expect(classes).toContain('alert-success');
     });
 
     it('should include dismissible class when dismissible is true', () => {
-      component.dismissible = true;
-      const classes = component.alertClasses;
+      fixture.componentRef.setInput('dismissible', true);
+      const classes = component.alertClasses();
       expect(classes).toContain('alert-dismissible');
     });
 
     it('should not include dismissible class when dismissible is false', () => {
-      component.dismissible = false;
-      const classes = component.alertClasses;
+      fixture.componentRef.setInput('dismissible', false);
+      const classes = component.alertClasses();
       expect(classes).not.toContain('alert-dismissible');
     });
   });
 
   describe('dismiss method', () => {
     it('should set isVisible to false', () => {
-      expect(component.isVisible).toBe(true);
+      expect(component.isVisible()).toBe(true);
       component.dismiss();
-      expect(component.isVisible).toBe(false);
+      expect(component.isVisible()).toBe(false);
     });
   });
 
-  describe('Input properties', () => {
+  describe('Input signals', () => {
     it('should accept type input', () => {
-      component.type = 'error';
-      expect(component.type).toBe('error');
+      fixture.componentRef.setInput('type', 'error');
+      expect(component.type()).toBe('error');
     });
 
     it('should accept title input', () => {
-      component.title = 'Test Title';
-      expect(component.title).toBe('Test Title');
+      fixture.componentRef.setInput('title', 'Test Title');
+      expect(component.title()).toBe('Test Title');
     });
 
     it('should accept message input', () => {
-      component.message = 'Test Message';
-      expect(component.message).toBe('Test Message');
+      fixture.componentRef.setInput('message', 'Test Message');
+      expect(component.message()).toBe('Test Message');
     });
 
     it('should accept dismissible input', () => {
-      component.dismissible = true;
-      expect(component.dismissible).toBe(true);
+      fixture.componentRef.setInput('dismissible', true);
+      expect(component.dismissible()).toBe(true);
     });
 
     it('should accept showIcon input', () => {
-      component.showIcon = false;
-      expect(component.showIcon).toBe(false);
+      fixture.componentRef.setInput('showIcon', false);
+      expect(component.showIcon()).toBe(false);
     });
   });
 
   describe('template rendering', () => {
     it('should render with default values', () => {
-      fixture.detectChanges();
       const compiled = fixture.nativeElement;
       expect(compiled.querySelector('.alert')).toBeTruthy();
       expect(compiled.querySelector('.alert-info')).toBeTruthy();
     });
 
     it('should render with custom type', () => {
-      component.type = 'success';
+      fixture.componentRef.setInput('type', 'success');
       fixture.detectChanges();
       const compiled = fixture.nativeElement;
       expect(compiled.querySelector('.alert-success')).toBeTruthy();
     });
 
     it('should render dismissible alert when dismissible is true', () => {
-      component.dismissible = true;
+      fixture.componentRef.setInput('dismissible', true);
       fixture.detectChanges();
       const compiled = fixture.nativeElement;
       expect(compiled.querySelector('.alert-dismissible')).toBeTruthy();
     });
 
     it('should not render when isVisible is false', () => {
-      component.isVisible = false;
+      component.dismiss();
       fixture.detectChanges();
       const compiled = fixture.nativeElement;
       expect(compiled.querySelector('.alert')).toBeFalsy();
+    });
+
+    it('should render title when provided', () => {
+      fixture.componentRef.setInput('title', 'Test Title');
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement;
+      expect(compiled.querySelector('.alert-title')?.textContent?.trim()).toBe('Test Title');
+    });
+
+    it('should render message when provided', () => {
+      fixture.componentRef.setInput('message', 'Test Message');
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement;
+      expect(compiled.querySelector('.alert-message')?.textContent?.trim()).toBe('Test Message');
+    });
+
+    it('should show icon when showIcon is true', () => {
+      fixture.componentRef.setInput('showIcon', true);
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement;
+      expect(compiled.querySelector('.alert-icon')).toBeTruthy();
+    });
+
+    it('should not show icon when showIcon is false', () => {
+      fixture.componentRef.setInput('showIcon', false);
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement;
+      expect(compiled.querySelector('.alert-icon')).toBeFalsy();
     });
   });
 });

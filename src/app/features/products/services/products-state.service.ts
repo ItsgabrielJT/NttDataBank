@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, combineLatest, map, Observable, of } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
 import { ProductService } from './product.service';
 import { Product, ProductCreateRequest, ProductUpdateRequest } from '@shared/models/product.model';
 

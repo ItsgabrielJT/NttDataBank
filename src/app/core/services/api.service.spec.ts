@@ -12,8 +12,8 @@ describe('ApiService', () => {
   const mockHeaders = new HttpHeaders({ 'Content-Type': 'application/json' });
   const mockParams = new HttpParams().set('page', '1');
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
       providers: [ApiService],
     });
@@ -27,11 +27,15 @@ describe('ApiService', () => {
   });
 
   describe('GET requests', () => {
-    it('debería realizar una petición GET sin parámetros', () => {
+    it('debería realizar una petición GET sin parámetros', done => {
       const expectedUrl = mockUrl;
 
-      service.get(mockUrl).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.get(mockUrl).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -40,11 +44,15 @@ describe('ApiService', () => {
       req.flush(mockData);
     });
 
-    it('debería realizar una petición GET con parámetros', () => {
+    it('debería realizar una petición GET con parámetros', done => {
       const expectedUrl = mockUrl;
 
-      service.get(mockUrl, mockParams).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.get(mockUrl, mockParams).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(`${expectedUrl}?page=1`);
@@ -53,11 +61,15 @@ describe('ApiService', () => {
       req.flush(mockData);
     });
 
-    it('debería realizar una petición GET con headers', () => {
+    it('debería realizar una petición GET con headers', done => {
       const expectedUrl = mockUrl;
 
-      service.get(mockUrl, undefined, mockHeaders).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.get(mockUrl, undefined, mockHeaders).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -68,12 +80,16 @@ describe('ApiService', () => {
   });
 
   describe('POST requests', () => {
-    it('debería realizar una petición POST con body', () => {
+    it('debería realizar una petición POST con body', done => {
       const expectedUrl = mockUrl;
       const requestBody = { name: 'New Product' };
 
-      service.post(mockUrl, requestBody).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.post(mockUrl, requestBody).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -82,12 +98,16 @@ describe('ApiService', () => {
       req.flush(mockData);
     });
 
-    it('debería realizar una petición POST con headers', () => {
+    it('debería realizar una petición POST con headers', done => {
       const expectedUrl = mockUrl;
       const requestBody = { name: 'New Product' };
 
-      service.post(mockUrl, requestBody, mockHeaders).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.post(mockUrl, requestBody, mockHeaders).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -98,12 +118,16 @@ describe('ApiService', () => {
   });
 
   describe('PUT requests', () => {
-    it('debería realizar una petición PUT con body', () => {
+    it('debería realizar una petición PUT con body', done => {
       const expectedUrl = mockUrl;
       const requestBody = { id: '1', name: 'Updated Product' };
 
-      service.put(mockUrl, requestBody).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.put(mockUrl, requestBody).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -114,11 +138,15 @@ describe('ApiService', () => {
   });
 
   describe('DELETE requests', () => {
-    it('debería realizar una petición DELETE', () => {
+    it('debería realizar una petición DELETE', done => {
       const expectedUrl = mockUrl;
 
-      service.delete(mockUrl).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.delete(mockUrl).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -126,11 +154,15 @@ describe('ApiService', () => {
       req.flush(mockData);
     });
 
-    it('debería realizar una petición DELETE con headers', () => {
+    it('debería realizar una petición DELETE con headers', done => {
       const expectedUrl = mockUrl;
 
-      service.delete(mockUrl, mockHeaders).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.delete(mockUrl, mockHeaders).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -141,12 +173,16 @@ describe('ApiService', () => {
   });
 
   describe('PATCH requests', () => {
-    it('debería realizar una petición PATCH con body', () => {
+    it('debería realizar una petición PATCH con body', done => {
       const expectedUrl = mockUrl;
       const requestBody = { name: 'Partially Updated Product' };
 
-      service.patch(mockUrl, requestBody).subscribe(response => {
-        expect(response).toEqual(mockData);
+      service.patch(mockUrl, requestBody).subscribe({
+        next: response => {
+          expect(response).toEqual(mockData);
+          done();
+        },
+        error: done.fail,
       });
 
       const req = httpMock.expectOne(expectedUrl);
@@ -157,15 +193,18 @@ describe('ApiService', () => {
   });
 
   describe('Error handling', () => {
-    it('debería manejar errores HTTP correctamente', () => {
+    it('debería manejar errores HTTP correctamente', done => {
       const expectedUrl = mockUrl;
       const errorMessage = 'Server Error';
 
       service.get(mockUrl).subscribe({
-        next: () => fail('Debería haber fallado'),
+        next: () => {
+          done.fail('Debería haber fallado');
+        },
         error: error => {
           expect(error.status).toBe(500);
           expect(error.statusText).toBe(errorMessage);
+          done();
         },
       });
 

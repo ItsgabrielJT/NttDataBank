@@ -1,7 +1,6 @@
 // Importar estilos reutilizables
 @import './errors.scss';
 
-// Estilos globales
 * {
   margin: 0;
   padding: 0;
@@ -30,7 +29,6 @@ body {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-// Reset de estilos para elementos específicos
 h1,
 h2,
 h3,
@@ -74,7 +72,6 @@ textarea {
   font-weight: 400;
 }
 
-// Fuente monoespaciada para código
 code,
 pre,
 .mono {
@@ -82,7 +79,6 @@ pre,
   font-weight: 400;
 }
 
-// Estilos para enlaces
 a {
   color: #2563eb;
   text-decoration: none;
@@ -98,7 +94,6 @@ a {
   padding: 0 20px;
 }
 
-// Utilidades
 .text-center {
   text-align: center;
 }

@@ -17,7 +17,7 @@ export interface NotificationConfig {
   type: NotificationType;
   title: string;
   message: string;
-  duration?: number; // en milisegundos, 0 = no auto-close
+  duration?: number; // en mls, 0 = no auto-close
   showCloseButton?: boolean;
   position?:
     | 'top-right'

@@ -4,7 +4,6 @@ import {
   HttpHandler,
   HttpResponse,
   HttpErrorResponse,
-  HttpEvent,
   provideHttpClient,
 } from '@angular/common/http';
 import { of, throwError } from 'rxjs';

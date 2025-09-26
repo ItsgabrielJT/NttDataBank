@@ -1,9 +1,5 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import {
-  NotificationComponent,
-  NotificationConfig,
-  NotificationType,
-} from './notification.component';
+import { NotificationComponent, NotificationConfig } from './notification.component';
 
 describe('NotificationComponent', () => {
   let component: NotificationComponent;

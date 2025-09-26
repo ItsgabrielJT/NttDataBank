@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { InputComponent } from './input.component';
-import { LucideAngularModule, Search, Eye, EyeOff } from 'lucide-angular';
+import { LucideAngularModule, Search } from 'lucide-angular';
 
 describe('InputComponent', () => {
   let component: InputComponent;

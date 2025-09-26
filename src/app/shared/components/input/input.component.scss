@@ -16,7 +16,6 @@
   @extend .field-base;
 }
 
-// Tamaños
 .input-sm {
   @extend .field-sm;
 }
@@ -29,11 +28,9 @@
   @extend .field-lg;
 }
 
-// Estados
 .input-error {
   @extend .error-field;
 
-  // Estilos específicos para asegurar que el borde se muestre en rojo
   border-color: #dc2626 !important;
 
   &:focus {
@@ -50,7 +47,6 @@
   @extend .field-disabled;
 }
 
-// Iconos
 .input-with-left-icon {
   @extend .field-with-left-icon;
 }
@@ -101,7 +97,6 @@
   }
 }
 
-// Mensajes
 .input-help {
   @extend .help-message;
 }
@@ -109,7 +104,6 @@
 .input-error-message {
   @extend .error-message;
 
-  // Estilos específicos para asegurar que se muestren en rojo
   color: #dc2626 !important;
 
   &::before {
@@ -118,5 +112,3 @@
     color: #dc2626 !important;
   }
 }
-
-// Los estilos responsivos están incluidos en errors.scss

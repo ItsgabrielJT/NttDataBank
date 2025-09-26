@@ -108,7 +108,6 @@ export class InputComponent implements ControlValueAccessor {
   @Output() focus = new EventEmitter<FocusEvent>();
   @Output() blur = new EventEmitter<FocusEvent>();
 
-  // Getters computados para mejor rendimiento
   get value(): string {
     return this._value();
   }
@@ -121,7 +120,6 @@ export class InputComponent implements ControlValueAccessor {
     return this._isFocused();
   }
 
-  // Computed signals para optimización
   readonly hasError = computed(() => !!this._errorMessage());
   readonly inputClasses = computed(() => {
     const classes = ['input-field', `input-${this._size()}`];
@@ -187,7 +185,6 @@ export class InputComponent implements ControlValueAccessor {
     this._showPassword.set(!this._showPassword());
   }
 
-  // Getters optimizados
   get inputType(): string {
     if (this.type === 'password' && this._showPassword()) {
       return 'text';

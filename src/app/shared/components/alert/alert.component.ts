@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   LucideAngularModule,
@@ -19,22 +19,23 @@ export type AlertType = 'success' | 'error' | 'warning' | 'info';
   styleUrls: ['./alert.component.scss'],
 })
 export class AlertComponent {
+  // Icons as readonly properties
   readonly AlertCircle = AlertCircle;
   readonly CheckCircle = CheckCircle;
   readonly AlertTriangle = AlertTriangle;
   readonly Info = Info;
   readonly X = X;
 
-  @Input() type: AlertType = 'info';
-  @Input() title = '';
-  @Input() message = '';
-  @Input() dismissible = false;
-  @Input() showIcon = true;
+  type = input<AlertType>('info');
+  title = input<string>('');
+  message = input<string>('');
+  dismissible = input<boolean>(false);
+  showIcon = input<boolean>(true);
 
-  isVisible = true;
+  isVisible = signal(true);
 
-  get icon(): any {
-    switch (this.type) {
+  icon = computed(() => {
+    switch (this.type()) {
       case 'success':
         return this.CheckCircle;
       case 'error':
@@ -45,19 +46,19 @@ export class AlertComponent {
       default:
         return this.Info;
     }
-  }
+  });
 
-  get alertClasses(): string {
-    const classes = ['alert', `alert-${this.type}`];
+  alertClasses = computed(() => {
+    const classes = ['alert', `alert-${this.type()}`];
 
-    if (this.dismissible) {
+    if (this.dismissible()) {
       classes.push('alert-dismissible');
     }
 
     return classes.join(' ');
-  }
+  });
 
   dismiss(): void {
-    this.isVisible = false;
+    this.isVisible.set(false);
   }
 }

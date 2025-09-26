@@ -5,7 +5,6 @@ import { provideHttpClient } from '@angular/common/http';
 import { AddProductPageComponent } from './add-product-page.component';
 import { ProductsStateService } from '../services/products-state.service';
 import { NotificationService } from '@shared/services/notification.service';
-import { ProductFormComponent } from '../components/product-form/product-form.component';
 import { ProductCreateRequest } from '@shared/models/product.model';
 
 describe('AddProductPageComponent', () => {
